@@ -111,7 +111,7 @@ The old static `Products` section was replaced by the LineRail / Bestsellers / N
 
 **Card size is one number, in two places.** Static grids get it from `.product-grid`; the scroll rails (`LineRail`, the expanded `Bestsellers`, `News`, `ReviewReel`) set a `vw` width per item because they are not grids. Both are tuned to land a card at roughly the same ~350px on a wide screen, so a card is the same object whichever surface you meet it on — change one and change the other. A rail's `sizes` has to be edited alongside its width or Next serves the wrong candidate.
 
-Product detail pages are server components that render a client `JanoshikModal` surfacing the batch's third-party lab report, auto-opening once per product per session (tracked in `sessionStorage` under `janoshik_lab_popup_<slug>`).
+Product detail pages are server components that render a client `JanoshikModal` surfacing the batch's third-party lab report. It renders its own "Lab report" trigger button in the details column and opens **only on click** — never automatically. It is mounted only when `product.janoshik` exists; products without assay data fall back to the plain external report link.
 
 ### Shop filtering
 

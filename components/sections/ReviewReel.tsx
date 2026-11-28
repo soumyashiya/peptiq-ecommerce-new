@@ -27,8 +27,8 @@ import { Reveal } from '@/components/ui/Reveal';
 type Item = (typeof reviewReel.items)[number];
 
 /**
- * True while the element is on screen or within a card's width of it. The four
- * clips are ~33MB together and the row renders each card twice, so previews that
+ * True while the element is on screen or within a card's width of it. The five
+ * clips are ~38MB together and the row renders each card twice, so previews that
  * all autoplayed on load downloaded every clip with the page; now a card only
  * streams its clip while it can be seen, and drops it again when it scrolls away.
  */
@@ -94,6 +94,14 @@ function Card({
               autoPlay
               preload="none"
               aria-hidden
+              // Each preview starts at its own point (`start` in content), and the
+              // duplicate copy half a clip further on, so the row never shows two
+              // cards in step. Wrapped by the clip length, so any `start` is safe.
+              onLoadedMetadata={(e) => {
+                const v = e.currentTarget;
+                if (!v.duration) return;
+                v.currentTime = ((item.start ?? 0) + (hidden ? v.duration / 2 : 0)) % v.duration;
+              }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           )}

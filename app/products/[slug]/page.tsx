@@ -108,15 +108,6 @@ export default function ProductPage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {product.janoshik && (
-        <JanoshikModal
-          slug={product.slug}
-          productName={product.name}
-          janoshik={product.janoshik}
-          photos={product.certificate ?? []}
-          labTestUrl={product.labTestUrl}
-        />
-      )}
       <div className="frame pb-section-sm md:pb-section">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-micro text-muted">
@@ -185,8 +176,18 @@ export default function ProductPage({ params }: Params) {
               {compliance.productDisclaimer.replace('FOR RESEARCH PURPOSES ONLY. ', '')}
             </div>
 
-            {/* View Janoshik report */}
-            {product.labTestUrl && (
+            {/*
+              Lab report trigger — opens the assay dialog on click only. Products
+              without assay data fall back to the plain external report link.
+            */}
+            {product.janoshik ? (
+              <JanoshikModal
+                productName={product.name}
+                janoshik={product.janoshik}
+                photos={product.certificate ?? []}
+                labTestUrl={product.labTestUrl}
+              />
+            ) : product.labTestUrl ? (
               <a
                 href={product.labTestUrl}
                 target="_blank"
@@ -212,7 +213,7 @@ export default function ProductPage({ params }: Params) {
                 </svg>
                 View Janoshik Analytical report
               </a>
-            )}
+            ) : null}
 
             {/* Package detail tabs */}
             {product.details && (

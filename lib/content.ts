@@ -1410,34 +1410,47 @@ export const reviewReel = {
   pill: 'Peptiq · 2,400+ verified reviews',
   title: 'Real labs. Real Peptiq batches.',
   subtitle: 'What our research customers say about the paperwork.',
-  // Clips live in public/new images/videos/ — the folder names contain spaces
-  // (and some filenames brackets), so every path is URL-encoded.
+  // Clips live in public/new images/videos/ — the folder name contains a space,
+  // so every path is URL-encoded. Each poster is the clip's own frame at 1s
+  // (public/images/reviews/), so the still matches the video that replaces it.
   items: [
     {
       name: 'Daniel K.',
       meta: 'Verified buyer',
-      poster: '/images/review2-seo.webp',
-      video: '/new%20images/videos/bedroom_window_stretch_213-video%20(2).mp4',
+      poster: '/images/reviews/park-shirt-dress.jpg',
+      start: 0,
+      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_park-shirt-dress-video.mp4',
     },
     {
       name: 'Sophie R.',
       meta: 'Repeat customer',
-      poster: '/images/review1-seo.webp',
-      video: '/new%20images/videos/calisthenics_bars_park_217-video.mp4',
+      poster: '/images/reviews/gym-tee-colour-block.jpg',
+      start: 4,
+      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_gym-tee-colour-block-video.mp4',
     },
     {
       name: 'Marcus T.',
       meta: 'Verified buyer',
-      poster: '/images/review4-seo.webp',
-      video: '/new%20images/videos/foam_roll_lounge_215-video%20(1).mp4',
+      poster: '/images/reviews/kitchen-knit-polo.jpg',
+      start: 8,
+      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_kitchen-knit-polo-video.mp4',
     },
     {
       name: 'Priya N.',
       meta: 'Research customer',
-      poster: '/images/review3-seo.webp',
-      video: '/new%20images/videos/terrace_cafe_afternoon_229-video.mp4',
+      poster: '/images/reviews/brasserie-satin-skirt.jpg',
+      start: 12,
+      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_brasserie-satin-skirt-video.mp4',
     },
-  ] as { name: string; meta: string; poster: string; video?: string }[],
+    {
+      // TODO: placeholder name — replace with the real reviewer's.
+      name: 'Elena M.',
+      meta: 'Verified buyer',
+      poster: '/images/reviews/videoshoot-waistcoat-set.jpg',
+      start: 16,
+      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_videoshoot-waistcoat-set-video.mp4',
+    },
+  ] as { name: string; meta: string; poster: string; video?: string; start?: number }[],
 };
 
 export const contact = {
