@@ -101,9 +101,9 @@ export function LineRail() {
             </span>
             <h2 className="mt-5 t-h2">{lines.title}</h2>
           </div>
-          <Link href="/shop" className="link-underline shrink-0 whitespace-nowrap text-micro font-medium">
+          {/* A quiet outlined pill rather than an underlined text link. */}
+          <Link href="/shop" className="btn-secondary hidden shrink-0 !px-7 !py-3.5 sm:inline-flex">
             {lines.cta}
-            <span aria-hidden>→</span>
           </Link>
         </div>
       </div>
@@ -119,12 +119,6 @@ export function LineRail() {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="frame">
-        <p className="mt-8 text-micro font-normal uppercase tracking-[0.12em] text-muted">
-          {lines.items.length} lines · hover to pause
-        </p>
       </div>
     </section>
   );

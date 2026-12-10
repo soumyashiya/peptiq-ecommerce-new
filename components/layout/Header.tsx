@@ -92,20 +92,26 @@ export function Header() {
         The outer columns are `flex-1 basis-0 min-w-0` so both sides share the
         leftover width equally and the wordmark stays dead centre.
       */}
-      <div className="frame flex h-[72px] items-center gap-4 md:h-[84px]">
+      {/*
+        No `min-w-0` on the two sides: their min-width is their content, so on
+        a narrow phone where three 40px icons cannot fit in half the leftover
+        width, the right side keeps its icons and the wordmark slides a little
+        left instead of the icons being crushed to 20px and drawn over it.
+        From ~390px up there is room and the wordmark is dead centre again.
+      */}
+      <div className="frame flex h-[72px] items-center gap-2 sm:gap-4 md:h-[84px]">
         {/* ── Left: burger + label, at every width ── */}
-        <div className="flex min-w-0 flex-1 basis-0 items-center">
+        <div className="flex flex-1 basis-0 items-center">
           <button
             ref={burgerRef}
             // Open-only: the overlay covers this button and carries its own Close.
+            // Click only — hover-to-open fired whenever the cursor merely passed
+            // over the corner on its way somewhere else.
             onClick={() => setOpen(true)}
-            // Hover opens it too, but only for real pointers — touch fires a
-            // synthetic mouseenter before click, which would open-then-close.
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="site-menu"
-            className={`group flex items-center gap-4 transition-colors ${onHero ? 'text-paper' : 'text-ink'}`}
+            className={`group flex min-h-10 min-w-10 items-center gap-4 transition-colors ${onHero ? 'text-paper' : 'text-ink'}`}
           >
             <span className="relative flex h-10 w-7 flex-col items-start justify-center gap-[6px]">
               <span className={`h-px w-7 bg-current transition-all duration-300 ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
@@ -129,14 +135,14 @@ export function Header() {
         </Link>
 
         {/* ── Right: utilities ── */}
-        <div className="flex min-w-0 flex-1 basis-0 items-center justify-end gap-1 sm:gap-2">
+        <div className="flex flex-1 basis-0 items-center justify-end gap-0 sm:gap-2">
 
           {/* Search */}
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search products"
-            className={`flex h-10 w-10 items-center justify-center transition-colors ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
+            className={`flex h-10 w-9 flex-none sm:w-10 items-center justify-center transition-colors ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
               <circle cx="11" cy="11" r="7" />
@@ -148,9 +154,15 @@ export function Header() {
           <Link
             href="/wishlist"
             aria-label={`Wishlist, ${wishCount} item${wishCount === 1 ? '' : 's'}`}
-            className={`relative hidden h-10 w-10 items-center justify-center transition-colors sm:flex ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
+            className={`relative hidden h-10 w-10 flex-none items-center justify-center transition-colors sm:flex ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            {/*
+              Saved state is the heart itself filling, plus a count badge that
+              is the same object as the cart's. It used to be an 8px lime dot,
+              which on the pale frosted header read as a smudge beside the icon
+              rather than as "you have saved items".
+            */}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill={wishCount > 0 ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 20.3 4.9 13.2a4.5 4.5 0 0 1 6.4-6.3l.7.7.7-.7a4.5 4.5 0 0 1 6.4 6.3Z" />
             </svg>
             <AnimatePresence>
@@ -162,14 +174,16 @@ export function Header() {
                   exit={{ scale: 0 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 18 }}
                   aria-hidden
-                  className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-brand-lime ring-2 ring-ink/10"
-                />
+                  className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-label font-semibold tabular-nums text-paper"
+                >
+                  {wishCount}
+                </motion.span>
               )}
             </AnimatePresence>
           </Link>
 
           {/* Account: icon-only, opens dropdown on click when signed in */}
-          <div ref={accountRef} className="relative">
+          <div ref={accountRef} className="relative flex-none">
             {user ? (
               <>
                 <button
@@ -178,7 +192,7 @@ export function Header() {
                   aria-label={`Account, ${user.name}`}
                   aria-haspopup="menu"
                   aria-expanded={accountOpen}
-                  className="flex h-10 w-10 items-center justify-center rounded-full outline-none transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-brand-sky/40"
+                  className="flex h-10 w-9 items-center sm:w-10 justify-center rounded-full outline-none transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-brand-sky/40"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-sky to-brand text-micro font-semibold text-paper">
                     {user.name.trim().charAt(0).toUpperCase() || 'P'}
@@ -228,7 +242,7 @@ export function Header() {
               <Link
                 href="/login"
                 aria-label="Sign in"
-                className={`flex h-10 w-10 items-center justify-center transition-colors ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
+                className={`flex h-10 w-9 items-center sm:w-10 justify-center transition-colors ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="8" r="4" />
@@ -242,7 +256,7 @@ export function Header() {
           <button
             onClick={openCart}
             aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}
-            className={`relative flex h-10 w-10 items-center justify-center transition-colors ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
+            className={`relative flex h-10 w-9 flex-none sm:w-10 items-center justify-center transition-colors ${onHero ? 'text-paper hover:text-brand-lime' : 'text-ink hover:text-brand-teal'}`}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 7Z" />

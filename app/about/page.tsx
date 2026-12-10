@@ -43,7 +43,7 @@ function Photo({ photo }: { photo: { image: string; alt: string; position: strin
  */
 export default function AboutPage() {
   return (
-    <main className="pb-section-sm pt-24 md:pb-section md:pt-28 xl:pt-0">
+    <main className="pb-section-sm pt-[7.75rem] md:pb-section md:pt-36 xl:pt-0">
       <div className="relative h-[min(38vw,46rem)] w-full overflow-hidden">
         <Image
           src={aboutPage.banner.image}

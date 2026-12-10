@@ -28,8 +28,13 @@ export function TrustStrip() {
   return (
     <section aria-label="What every Peptiq order carries" className="py-section-sm">
       <div className="frame">
-        <ul className="flex flex-wrap items-center justify-center gap-2.5 lg:gap-3">
-          <li className="flex items-center rounded-full bg-ink py-2 pl-4 pr-4">
+        {/*
+          Phones: the brand chip on its own centred row, then the four badges
+          as an even 2×2 grid. Free-wrapping pills there broke into a ragged
+          1-2-1-1 pyramid of different widths. From `sm` the row flows again.
+        */}
+        <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-2.5 lg:gap-3">
+          <li className="col-span-2 flex items-center justify-self-center rounded-full bg-ink py-2 pl-4 pr-4 max-sm:mb-1">
             <span className="mr-2 h-1.5 w-1.5 rounded-full bg-brand-lime" aria-hidden />
             <span className="font-display text-[0.9375rem] font-extrabold uppercase leading-none tracking-[0.12em] text-paper">
               {brand.name}
@@ -40,9 +45,9 @@ export function TrustStrip() {
             <li
               key={item.label}
               title={item.body}
-              className="group flex items-center gap-2.5 rounded-full border border-paper/60 bg-paper/40 py-2 pl-2 pr-4 backdrop-blur-md transition-colors duration-300 hover:border-paper hover:bg-paper"
+              className="group flex min-w-0 items-center gap-2 rounded-2xl border border-paper/60 bg-paper/40 py-2 pl-2 pr-3 backdrop-blur-md sm:gap-2.5 sm:rounded-full sm:pr-4 transition-colors duration-300 hover:border-paper hover:bg-paper"
             >
-              <span aria-hidden className="icon-chip h-7 w-7 rounded-[8px]">
+              <span aria-hidden className="icon-chip h-7 w-7 flex-none rounded-[8px]">
                 <svg
                   width="15"
                   height="15"
@@ -56,7 +61,7 @@ export function TrustStrip() {
                   {ICONS[item.icon]}
                 </svg>
               </span>
-              <span className="text-micro font-semibold uppercase leading-tight tracking-[0.04em] text-ink">
+              <span className="min-w-0 text-micro font-semibold uppercase leading-tight tracking-[0.04em] text-ink max-sm:text-[0.6875rem] max-sm:tracking-[0.02em]">
                 {item.label}
               </span>
             </li>

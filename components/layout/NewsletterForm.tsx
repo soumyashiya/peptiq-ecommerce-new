@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { apiFetch, ApiError } from '@/lib/api';
+import { brand } from '@/lib/content';
 
 type State = { kind: 'idle' } | { kind: 'submitting' } | { kind: 'success'; message: string } | { kind: 'error'; message: string };
 
@@ -24,7 +25,16 @@ export function NewsletterForm() {
         '/api/newsletter/subscribe',
         {
           method: 'POST',
-          json: { email: email.trim(), consent: true, source: 'peptiq_footer', website: honeypot },
+          // `storeDomain` for the same reason as checkout and forgot-password:
+          // the welcome email's brand is resolved from it, falling back to the
+          // generic theme when the Origin isn't a known storefront.
+          json: {
+            email: email.trim(),
+            consent: true,
+            source: 'peptiq_footer',
+            website: honeypot,
+            storeDomain: brand.domain,
+          },
           auth: false,
         }
       );
@@ -64,12 +74,12 @@ export function NewsletterForm() {
           placeholder="you@lab.com"
           aria-label="Email address for newsletter"
           disabled={state.kind === 'submitting' || state.kind === 'success'}
-          className="h-11 flex-1 rounded-full border border-line bg-mist px-4 text-body text-ink outline-none transition-colors placeholder:text-muted focus:border-brand disabled:opacity-50"
+          className="h-11 min-w-0 flex-1 rounded-full border border-line bg-mist px-4 text-body text-ink outline-none transition-colors placeholder:text-muted focus:border-brand disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={state.kind === 'submitting' || state.kind === 'success' || !email.trim()}
-          className="h-11 rounded-full bg-brand-lime px-5 text-body font-semibold text-ink transition-colors hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-11 flex-none rounded-full bg-brand-lime px-4 sm:px-5 text-body font-semibold text-ink transition-colors hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40"
         >
           {state.kind === 'submitting' ? 'Subscribing…' : 'Subscribe'}
         </button>

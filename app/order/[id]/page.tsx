@@ -91,7 +91,7 @@ export default function OrderPage() {
 
   if (data === undefined) {
     return (
-      <main className="pt-32 min-h-screen">
+      <main className="min-h-screen pt-[7.75rem] md:pt-36">
         <div className="frame flex min-h-[40vh] items-center justify-center">
           <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-brand-sky" />
         </div>
@@ -101,7 +101,7 @@ export default function OrderPage() {
 
   if (data === null) {
     return (
-      <main className="pt-28 md:pt-32">
+      <main className="pt-[7.75rem] md:pt-36">
         <div className="frame flex min-h-[60vh] flex-col items-center justify-center py-section-sm text-center">
           <h1 className="t-h2">Order not found</h1>
           <p className="mt-4 max-w-md t-lead text-muted">
@@ -147,7 +147,7 @@ export default function OrderPage() {
   const totalQty = items.reduce((n, it) => n + pick(it, ['quantity', 'qty'], num), 0);
 
   return (
-    <main className="pt-28 md:pt-32">
+    <main className="pt-[7.75rem] md:pt-36">
       <div className="frame pb-section-sm md:pb-section">
         {/* Confirmation banner */}
         <motion.div

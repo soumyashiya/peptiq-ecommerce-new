@@ -30,10 +30,15 @@ export function Footer() {
 
   return (
     <footer className="bg-paper">
-      <div className="frame py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+      <div className="frame py-14 md:py-20">
+        {/*
+          Brand column full-width with link columns two-up below it until
+          `lg`. Five columns at 768px left each list ~72px wide, which broke
+          "Research peptides" and every product name onto two or three lines.
+        */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4 lg:grid-cols-12">
           {/* Brand column */}
-          <div className="md:col-span-4">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-4">
             {/*
               The shared lockup. This column used to carry a completely
               different mark — a purple hexagon chip beside a two-tone
@@ -57,13 +62,11 @@ export function Footer() {
               <p>{brand.address}</p>
             </div>
             <NewsletterForm />
-
-            <p className="section-meta mt-8">Est. {brand.established}</p>
           </div>
 
           {/* Link columns */}
           {footer.columns.map((col) => (
-            <div key={col.title} className="md:col-span-2">
+            <div key={col.title} className="lg:col-span-2">
               {/* Sentence case. Four tracked-out uppercase column heads above
                   four lists of sentence-case links made the heads read as the
                   louder content. */}
@@ -89,7 +92,7 @@ export function Footer() {
             © {brand.established}–2026 {[brand.name, brand.suffix].filter(Boolean).join(' ')}. All
             rights reserved. For laboratory research use only.
           </p>
-          <ul className="flex flex-wrap gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {footer.legal.map((l) => (
               <li key={l.label}>
                 <Link href={l.href} className="transition-colors hover:text-ink">

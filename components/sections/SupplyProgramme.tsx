@@ -33,7 +33,7 @@ export function SupplyProgramme() {
     <section id="supply" className="scroll-mt-28 py-section-sm">
       <div className="frame">
         {/* #462E6A is sampled from the left of `supply.image` — change them together. */}
-        <div className="group relative overflow-hidden rounded-[2rem] bg-[#462E6A] text-paper shadow-[0_40px_80px_-40px_rgba(70,46,106,0.75)]">
+        <div className="group relative overflow-hidden rounded-[1.5rem] bg-[#462E6A] sm:rounded-[2rem] text-paper shadow-[0_40px_80px_-40px_rgba(70,46,106,0.75)]">
           <div className="relative xl:flex xl:aspect-[1600/550] xl:items-center">
             <div className="relative aspect-[16/10] overflow-hidden xl:absolute xl:inset-y-0 xl:right-0 xl:aspect-[1600/711] xl:h-full">
               <Image
@@ -45,10 +45,12 @@ export function SupplyProgramme() {
               />
             </div>
 
-            <Reveal className="relative px-6 pb-10 pt-2 sm:px-10 xl:w-[48%] xl:py-8 xl:pl-14 xl:pr-0">
-              <h2 className="max-w-[16ch] text-balance t-h1">{supply.bannerTitle}</h2>
-              <p className="mt-4 max-w-[38ch] text-body leading-relaxed text-paper/80">{supply.tagline}</p>
-              <Link href={supply.secondaryCta.href} className="btn-primary mt-7 border-transparent">
+            {/* Phones: one step down on the heading (it set as four lines at
+                the h1 floor), tighter gutters and a full-width CTA. */}
+            <Reveal className="relative px-5 pb-8 pt-1 sm:px-10 sm:pb-10 sm:pt-2 xl:w-[48%] xl:py-8 xl:pl-14 xl:pr-0">
+              <h2 className="max-w-[16ch] text-balance t-h1 max-sm:text-[clamp(1.75rem,8.5vw,2.25rem)]">{supply.bannerTitle}</h2>
+              <p className="mt-3 max-w-[38ch] text-body leading-relaxed text-paper/80 sm:mt-4">{supply.tagline}</p>
+              <Link href={supply.secondaryCta.href} className="btn-primary mt-6 w-full border-transparent sm:mt-7 sm:w-auto">
                 Subscribe &amp; save {discountPct}%
               </Link>
             </Reveal>
@@ -58,7 +60,7 @@ export function SupplyProgramme() {
             <ul className="grid divide-y divide-paper/10 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x">
               {supply.benefits.map((b, i) => (
                 <li key={b.title}>
-                  <RevealItem className="flex items-center gap-3 px-6 py-4 text-body font-semibold leading-snug sm:px-10 xl:justify-center xl:px-3 xl:py-6">
+                  <RevealItem className="flex items-center gap-3 px-5 py-3.5 text-body font-semibold sm:px-10 sm:py-4 leading-snug sm:px-10 xl:justify-center xl:px-3 xl:py-6">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="flex-none text-brand-soft" aria-hidden>
                       {PERK_ICONS[i]}
                     </svg>

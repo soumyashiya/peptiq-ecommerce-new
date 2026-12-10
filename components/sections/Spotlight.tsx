@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 import { spotlight, getProduct, supplyPricing, SUPPLY_DISCOUNT, compliance } from '@/lib/content';
 import { formatPrice } from '@/lib/format';
 import { Reveal } from '@/components/ui/Reveal';
@@ -32,7 +33,7 @@ const slides = spotlight.slides.flatMap((s) => {
 export function Spotlight() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   const go = useCallback((n: number) => setI(((n % slides.length) + slides.length) % slides.length), []);
 
@@ -76,7 +77,9 @@ export function Spotlight() {
           animate={{ opacity: 1 }}
           exit={reduce ? undefined : { opacity: 0 }}
           transition={{ duration: 0.6 }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(6rem,17vw,18rem)] font-normal uppercase leading-none tracking-tight text-paper/25"
+          // Desktop only: once the columns stack, "behind both columns" lands
+          // squarely behind the heading and reads as a smudge, clipped at the edge.
+          className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 select-none lg:block whitespace-nowrap text-center font-display text-[clamp(6rem,17vw,18rem)] font-normal uppercase leading-none tracking-tight text-paper/25"
         >
           {slide.title}
         </motion.p>
@@ -87,12 +90,12 @@ export function Spotlight() {
         (edge-aligned with the header); on wider screens the pair stays together
         instead of drifting apart into a wide empty gap.
       */}
-      <div className="frame relative grid items-center gap-12 lg:grid-cols-[minmax(0,600px)_minmax(0,600px)] lg:justify-center lg:gap-36">
+      <div className="frame relative grid items-center gap-6 sm:gap-10 lg:grid-cols-[minmax(0,600px)_minmax(0,600px)] lg:justify-center lg:gap-36">
         <Reveal direction="right">
           <Link
             href={href}
             aria-label={product.name}
-            className="group relative mx-auto block aspect-square w-full max-w-[480px] lg:ml-auto lg:mr-0 lg:max-w-[520px]"
+            className="group relative mx-auto block aspect-square w-full max-w-[340px] sm:max-w-[480px] lg:ml-auto lg:mr-0 lg:max-w-[520px]"
           >
             {/* Breathing glow behind the product. */}
             <span
@@ -143,17 +146,17 @@ export function Spotlight() {
                 {slide.badge}
               </span>
 
-              <h2 className="mt-5 break-words t-h1 text-ink">
+              <h2 className="mt-4 break-words t-h1 text-ink sm:mt-5">
                 {slide.title}
                 <span className="text-brand">.</span>
               </h2>
-              <p className="mt-3 t-lead italic text-ink/60">{slide.kicker}</p>
+              <p className="mt-2 t-lead italic text-ink/60 sm:mt-3">{slide.kicker}</p>
 
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
                 {slide.chips.map((chip) => (
                   <li
                     key={chip}
-                    className="flex items-center gap-1.5 rounded-full bg-paper/50 px-3.5 py-1.5 text-micro font-medium text-ink [backdrop-filter:saturate(1.8)_blur(20px)]"
+                    className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-paper/50 px-3 py-1.5 text-micro font-medium text-ink [backdrop-filter:saturate(1.8)_blur(20px)] sm:px-3.5"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <circle cx="12" cy="12" r="9" />
@@ -164,7 +167,18 @@ export function Spotlight() {
                 ))}
               </ul>
 
-              <div className="glass mt-8 max-w-[480px] p-6 md:p-7">
+              <div className="relative mt-6 max-w-[480px] sm:mt-8">
+              {/* Below `lg`: the ghost name runs behind the offer card,
+                  oversized and bleeding off both edges — the same treatment
+                  as desktop, where the section-level ghost passes behind this
+                  card. Centred on the card so it reads either side of it. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[34vw] uppercase leading-none tracking-tight text-paper/30 lg:hidden"
+              >
+                {slide.title}
+              </span>
+              <div className="glass relative p-5 sm:p-6 md:p-7">
                 <p className="flex items-center gap-2 text-micro font-medium text-ink/70">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-brand-teal" aria-hidden>
                     <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z" />
@@ -186,11 +200,12 @@ export function Spotlight() {
                 </div>
                 <p className="mt-2 text-micro font-normal text-ink/65">{spotlight.supplyNote}</p>
 
-                <Link href={href} className="btn-primary mt-7">
+                {/* Full width on phones so the panel ends on a solid edge
+                    instead of a pill floating short of it. */}
+                <Link href={href} className="btn-primary mt-6 w-full sm:mt-7 sm:w-auto">
                   {slide.cta}
                 </Link>
-
-                <p className="mt-5 text-label font-normal text-ink/70">{spotlight.footnote}</p>
+              </div>
               </div>
             </motion.div>
           </AnimatePresence>
@@ -228,7 +243,7 @@ export function Spotlight() {
             </div>
           )}
 
-          <p className="mt-6 text-label font-normal text-ink/70">
+          <p className="mt-6 text-micro font-normal text-ink/60">
             {compliance.productDisclaimerShort}
           </p>
         </Reveal>

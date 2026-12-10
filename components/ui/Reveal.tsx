@@ -1,7 +1,8 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { motion, useReducedMotion, Variants } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
+import { useSafeReducedMotion as useReducedMotion } from './useSafeReducedMotion';
 
 type Direction = 'up' | 'down' | 'left' | 'right' | 'none';
 

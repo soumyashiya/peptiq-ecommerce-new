@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 
 /** Cycles through words with a vertical mask wipe (e.g. People / Planet). */
 export function RotatingWord({
@@ -14,7 +15,7 @@ export function RotatingWord({
   className?: string;
 }) {
   const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   useEffect(() => {
     if (reduce) return;

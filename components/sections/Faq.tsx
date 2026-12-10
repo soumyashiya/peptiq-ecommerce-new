@@ -3,9 +3,10 @@
 import { useId, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { brand, faq } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -25,7 +26,7 @@ const ITEMS = faq.topics.flatMap((t) => t.items);
  * policy and its answer here together.
  */
 export function Faq() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const baseId = useId();
   const [open, setOpen] = useState<number | null>(0);
 
@@ -39,7 +40,7 @@ export function Faq() {
             <h2 className="mt-4 t-h2 text-ink">{faq.title}</h2>
             <p className="mt-5 text-body text-ink/70">
               {faq.emailLead}{' '}
-              <a href={`mailto:${brand.email}`} className="font-semibold text-ink underline-offset-4 hover:underline">
+              <a href={`mailto:${brand.email}`} className="font-semibold text-ink transition-opacity hover:opacity-70">
                 {brand.email}
               </a>
               .
@@ -102,9 +103,12 @@ export function Faq() {
             })}
           </ul>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          {/* Phones: equal-width buttons — full-width stacked, then a 2-up
+              row from 420px — instead of two pills of different lengths
+              wrapping ragged. Natural widths from `sm`. */}
+          <div className="mt-8 grid gap-2.5 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3">
             {faq.links.map((link) => (
-              <Link key={link.href} href={link.href} className="btn-secondary">
+              <Link key={link.href} href={link.href} className="btn-secondary w-full whitespace-nowrap max-sm:!px-4 sm:w-auto">
                 {link.label}
               </Link>
             ))}

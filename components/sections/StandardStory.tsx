@@ -3,10 +3,11 @@
 import { useId, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '@/components/cart/CartProvider';
 import { getProduct, peptiqStandard, type Product } from '@/lib/content';
 import { formatPrice } from '@/lib/format';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -21,8 +22,13 @@ function ShopCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="glass flex items-center gap-3 bg-paper/85 p-3">
-      <Link href={`/products/${product.slug}`} className="relative h-20 w-16 flex-none overflow-hidden rounded-panel bg-mist">
+    /*
+     * Phones: the button wraps to its own full-width row under the product.
+     * Beside it, a pill this wide left the name ~60px and broke
+     * "BPC-157 & TB-500 40mg" over four lines. One row again from `sm`.
+     */
+    <div className="glass flex flex-wrap items-center gap-3 bg-paper/85 p-3 sm:flex-nowrap">
+      <Link href={`/products/${product.slug}`} className="relative h-16 w-14 flex-none overflow-hidden rounded-panel bg-mist sm:h-20 sm:w-16">
         <Image src={product.image} alt="" fill sizes="64px" className="object-cover" />
       </Link>
       <div className="min-w-0 flex-1">
@@ -31,7 +37,7 @@ function ShopCard({ product }: { product: Product }) {
         </Link>
         <p className="text-price font-bold text-ink">{formatPrice(product.price)}</p>
       </div>
-      <button type="button" onClick={quickAdd} className="btn-primary flex-none px-5">
+      <button type="button" onClick={quickAdd} className="btn-primary w-full flex-none px-5 max-sm:!py-3 sm:w-auto">
         {added ? peptiqStandard.addedLabel : peptiqStandard.addLabel}
       </button>
     </div>
@@ -45,7 +51,7 @@ function ShopCard({ product }: { product: Product }) {
  * above the accordion on desktop and above the photo on phones.
  */
 export function StandardExplorer({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const baseId = useId();
   const [active, setActive] = useState(0);
   const point = peptiqStandard.points[active];
@@ -149,12 +155,11 @@ export function StandardExplorer({ children }: { children: ReactNode }) {
           })}
         </ul>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {/* One action. The secondary underlined "See the quality protocol"
+            link competed with the button and pointed back into this page. */}
+        <div className="mt-8">
           <Link href={peptiqStandard.shopCta.href} className="btn-primary">
             {peptiqStandard.shopCta.label}
-          </Link>
-          <Link href={peptiqStandard.cta.href} className="link-underline text-body font-semibold text-ink">
-            {peptiqStandard.cta.label}
           </Link>
         </div>
       </div>

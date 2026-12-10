@@ -24,7 +24,7 @@ export function Wordmark({
   size?: 'sm' | 'md';
   className?: string;
 }) {
-  const name = size === 'sm' ? 'text-[1.125rem] md:text-[1.25rem]' : 'text-[1.5rem] md:text-[1.75rem]';
+  const name = size === 'sm' ? 'text-[1.125rem] md:text-[1.25rem]' : 'text-[1.25rem] min-[390px]:text-[1.5rem] md:text-[1.75rem]';
   const sub = size === 'sm' ? 'text-[0.5625rem]' : 'text-[0.5625rem] md:text-[0.625rem]';
 
   return (

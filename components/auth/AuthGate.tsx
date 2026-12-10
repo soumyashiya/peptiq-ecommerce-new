@@ -16,6 +16,9 @@ const PUBLIC_EXACT = [
   '/login',
   '/register',
   '/forgot-password',
+  // Authorized by the one-hour token in the emailed link, not by a session.
+  // Gating it would redirect to /login — the one page the visitor can't use.
+  '/reset-password',
   '/cart',
   '/checkout',
   '/track-order',

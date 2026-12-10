@@ -71,7 +71,13 @@ export function ShopGrid() {
   return (
     <div>
       {/* Category tabs */}
-      <div className="flex flex-wrap gap-2">
+      {/*
+        Phones: every category visible at once, as an even 3 + 2 grid on a
+        six-column track (first three span 2, last two span 3), so both rows
+        run edge to edge. A scrolling row hid "Longevity" off-screen and a
+        free wrap left a ragged second line. Natural pills from `sm`.
+      */}
+      <div className="grid grid-cols-6 gap-2 sm:flex sm:flex-wrap">
         {shopControls.categories.map((c) => {
           const active = c.value === category;
           return (
@@ -80,7 +86,7 @@ export function ShopGrid() {
               type="button"
               onClick={() => setParam('category', c.value)}
               aria-pressed={active}
-              className={`rounded-full border px-5 py-2.5 text-micro font-semibold transition-colors ${
+              className={`col-span-2 whitespace-nowrap rounded-full border px-2 py-2.5 text-center text-[0.75rem] font-semibold transition-colors [&:nth-child(n+4)]:col-span-3 sm:px-5 sm:text-micro ${
                 active
                   ? 'border-ink bg-ink text-paper'
                   : 'border-line text-ink hover:border-ink hover:bg-mist'
@@ -93,7 +99,7 @@ export function ShopGrid() {
       </div>
 
       {/* Toolbar */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
+      <div className="mt-6 flex items-center justify-between gap-3 border-y border-line py-3.5 sm:mt-8 sm:gap-4 sm:py-4">
         <button
           type="button"
           onClick={() => setFiltersOpen((v) => !v)}
@@ -113,7 +119,9 @@ export function ShopGrid() {
         </button>
 
         <div className="flex items-center gap-3">
-          <label htmlFor="shop-sort" className="text-micro font-normal text-muted">
+          {/* Visually hidden on the narrowest phones so Filters and Sort
+              stay on one line; still the select's accessible label. */}
+          <label htmlFor="shop-sort" className="text-micro font-normal text-muted max-[359px]:sr-only">
             Sort:
           </label>
           <select
@@ -133,7 +141,7 @@ export function ShopGrid() {
 
       {/* Filter panel */}
       {filtersOpen && (
-        <div id="shop-filters" className="mt-4 rounded-panel bg-mist px-6 py-6">
+        <div id="shop-filters" className="mt-4 rounded-panel bg-mist px-5 py-5 sm:px-6 sm:py-6">
           <p className="text-micro font-medium uppercase tracking-[0.12em] text-muted">
             Format
           </p>

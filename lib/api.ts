@@ -1,7 +1,8 @@
 /**
  * Client for the Central Order Management microservice.
- * Base URL and endpoint contracts: see API_DOCUMENTATION.md.
+ * Base URL and endpoint contracts: see user-order-api-new.md.
  */
+import { brand } from '@/lib/content';
 
 export const API_BASE =
   'https://www.microservices.tech';
@@ -72,6 +73,22 @@ type ApiInit = Omit<RequestInit, 'body'> & {
 export async function apiFetch<T = unknown>(path: string, init: ApiInit = {}): Promise<T> {
   const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
   const headers = new Headers(init.headers);
+
+  /*
+   * Names the storefront on every call, so anything the service brands —
+   * order confirmation, password reset, the newsletter welcome — comes out as
+   * Peptiq rather than falling back to Alluvi.
+   *
+   * Set here rather than per call site because the brand matters to more
+   * endpoints than the three that send mail today, and a new endpoint should
+   * not have to remember it.
+   *
+   * `brand.domain` is the storefront key the order service issued for this
+   * site, not its public URL — see the note there. A storefront built from
+   * this codebase changes it in one place and nowhere else.
+   * A caller that passes its own X-Storefront wins.
+   */
+  if (!headers.has('X-Storefront')) headers.set('X-Storefront', brand.domain);
 
   const wantAuth = init.auth ?? true;
   if (wantAuth) {

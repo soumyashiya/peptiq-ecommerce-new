@@ -465,37 +465,89 @@
    * ~350px — the same width the scroll rails set — so a card is the same
    * object whatever surface you meet it on.
    *
-   * Row gap is larger than the column gap on purpose: cards are taller than
-   * they are wide, and an equal gap reads as a tighter vertical rhythm.
+   * Gaps are near-equal now that a card draws its own edge. The old 6/10
+   * split existed because surfaceless cards needed extra vertical air to stop
+   * one card's footer reading as the next card's caption; a bordered card
+   * already ends where it ends.
+   *
+   * They are not as tight as they could be, though: the card casts a long
+   * soft shadow, and two cards closer than this put one card's cast on its
+   * neighbour's edge, which muddies both.
    */
   .product-grid {
-    @apply grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+    @apply grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
   }
 
   /* ── Product card ──────────────────────────────────────────────────────
-     Card-only colours live on `.product-card` as custom properties. */
+   * The card is a surface again.
+   *
+   * It spent a while as a bare photograph with type hanging underneath it and
+   * no edge of its own. On the saturated lavender page that read as three
+   * loose stacks rather than three objects: nothing told you where one product
+   * stopped and the next began, and a full-bleed square photo butted straight
+   * into a full-bleed black button with no material in between.
+   *
+   * It now uses the site's own `.panel` recipe — white, 14px — which the
+   * surfaces note above reserves for "PRODUCTS and genuine panels only". That
+   * is what this is.
+   *
+   * ── Weight ────────────────────────────────────────────────────────────
+   * The card is a printed sheet lying on the page, not a div with a border.
+   * Three things do that, and all three are deliberately quiet:
+   *
+   *   · a near-invisible edge (6% ink, not the `line` lavender stroke it
+   *     used — against a shadow, a visible stroke reads as an outline drawn
+   *     around the card rather than the thickness of the card itself);
+   *   · a two-stop shadow — one contact shadow at 1px and one long cast with
+   *     a heavy negative spread, which is `.btn-primary`'s own shadow idiom;
+   *   · the cast tinted violet-black (#2A184C) rather than neutral grey, so
+   *     it sits in the lavender instead of greying it out.
+   *
+   * The card still does not move on hover: the cast deepens and the contact
+   * shadow tightens, which reads as the sheet being picked up very slightly
+   * without a row of eight cards bobbing under the pointer.
+   *
+   * Colours stay card-local custom properties so the card can be dropped on
+   * the page, on a band, or in the drawer without restating any of them.
+   */
   .product-card {
-    /* No surface and no outline — the photograph is the only object. */
     --pc-ink: #000000;
-    --pc-muted: #444444; /* meta — 5.3:1 on the page */
+    --pc-muted: #444444; /* the saving — 9.1:1 on paper */
+    --pc-soft: #5c5c5c; /* the tagline — 7.0:1, one step back from the name */
     --pc-accent: #000000; /* price and stars */
-    --pc-rule: rgba(0, 0, 0, 0.2); /* hairline for chips and boxes */
+    --pc-rule: rgba(0, 0, 0, 0.08); /* hairlines drawn inside the card */
+    --pc-edge: rgba(0, 0, 0, 0.06);
 
+    @apply rounded-card bg-paper p-3 transition-shadow duration-500 ease-smooth;
+    border: 1px solid var(--pc-edge);
+    box-shadow:
+      0 1px 2px rgba(42, 24, 76, 0.05),
+      0 12px 28px -16px rgba(42, 24, 76, 0.3);
     color: var(--pc-ink);
   }
 
-  /* Square corners, flush to the card's edges. With no surface behind it the
-     photograph has to be the shape of the card, not a picture mounted on one.
+  .product-card:hover {
+    box-shadow:
+      0 1px 3px rgba(42, 24, 76, 0.07),
+      0 24px 48px -20px rgba(42, 24, 76, 0.42);
+  }
+
+  /* Mounted, not bled: the photograph sits inside the card's padding with its
+     own small radius, so the white margin reads as a mount.
+
+     The inset hairline matters more than it looks. Most of these shots are a
+     white carton on a pale ground, and without it the photograph bleeds into
+     the card and the mount disappears.
 
      1:1 rather than the 4:5 it started as — the tall crop made the card very
      deep in a four-up grid, and the product sits centred in frame so a square
      loses backdrop rather than product. */
   .pc-media {
-    @apply relative w-full overflow-hidden;
+    @apply relative w-full overflow-hidden rounded-[8px];
     aspect-ratio: 1 / 1;
-    /* Shows only while the image loads, so it is a neutral tint of whatever
-       the card happens to be sitting on rather than a cream block. */
-    background: rgb(0 0 0 / 0.05);
+    /* Shows only while the image loads. */
+    background: rgb(0 0 0 / 0.04);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
   }
 
   /*
@@ -504,43 +556,84 @@
    * the serif is gone and the tracking with it — Quicksand is a rounded
    * geometric and opens up badly when it is tracked out, so it wants slightly
    * negative tracking and weight instead of spacing to carry the emphasis.
+   *
+   * The name owns its own full-width line now. It used to share a baseline row
+   * with the price, which squeezed it into about two thirds of the card and
+   * wrapped three-word names onto a second line while the price hung level
+   * with the first — so the money sat high and nothing lined up across a row.
+   * With the price moved down to the footer, a name that wraps costs the card
+   * height rather than the alignment of everything beside it.
+   *
+   * Clamped at two lines. No catalogue name needs three, and an unbounded
+   * name would push one card's footer out of line with the rest of its row.
+   * The slack a short name leaves is taken up by `mt-auto` on the footer, so
+   * it falls as air above the rule rather than as a hole between the name and
+   * the tagline.
    */
-  /* Product name on a card. Now on the `h3` token (20→26px), which is the
-     brief's 20–28px product-title band. The reference still sets its price
-     heavier than its product name so money reads first — that relationship is
-     preserved by weight (600 here vs 700 on `.pc-price`), not by size. */
   .pc-name {
-    @apply text-h3 font-semibold leading-tight tracking-tight;
+    @apply text-h3 font-semibold;
     color: var(--pc-ink);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 
-  /* 18px/700 — the reference's price metric, and the heaviest thing on a card.
-     Uses the shared `price` token so a card, the drawer and the order summary
-     all set money identically. */
+  /* What the thing is, in prose. Sentence case and one line: the uppercase
+     `CATEGORY · tagline` string this replaces wrapped to two tracked-out lines
+     on any card whose name was long, and the category it led with is already
+     the filter you are standing in.
+
+     Set on `--pc-soft`, one step back from the saving below it. Two greys
+     rather than one is what lets the name sit clearly in front of its own
+     description instead of sharing a tone with it. */
+  .pc-tagline {
+    @apply truncate text-nav font-medium;
+    color: var(--pc-soft);
+  }
+
+  /* 22→26px/700 — the heaviest thing on a card. Uses the shared `price` token
+     so a card, the drawer and the order summary all set money identically.
+     Tabular figures: across a grid the prices then line up digit for digit
+     instead of $180 and $1,000 sitting at different optical widths. */
   .pc-price {
-    @apply text-price font-bold;
+    @apply text-price font-bold tabular-nums;
     color: var(--pc-accent);
   }
 
-  /* Uppercase letterspaced meta. Small enough that the tracking is doing the
-     work rather than the size. */
-  .pc-meta {
-    @apply text-label font-semibold uppercase;
+  /* The supply saving, sitting beside the price it modifies rather than in a
+     box of its own. It was previously an outlined box stacked directly above
+     "Add to bag" in identical geometry, so a statement of fact and the card's
+     only action looked like two buttons competing.
+
+     Medium, not semibold. A discount set in bold on every card in a grid is
+     the loudest a page can sound; this is a fact about the product, and it
+     should be legible rather than insistent. */
+  .pc-save {
+    @apply text-micro font-medium leading-tight;
     color: var(--pc-muted);
   }
 
-  .pc-chip {
-    @apply inline-flex items-center rounded-full border px-3 py-1 text-label font-semibold uppercase;
-    border-color: var(--pc-rule);
-    color: var(--pc-muted);
+  /*
+   * Quick-add. `.btn-primary`'s pill at card scale, so the action on a card is
+   * recognisably the same control as the action in a section.
+   *
+   * Ink at rest, lime on hover — the inverse of `.btn-primary`, and the one
+   * place this card departs from it on purpose. A section has one primary
+   * button and lime is right for it; a grid has eight, and eight lime bars
+   * read as a sale rather than a catalogue. Resting in ink leaves the
+   * photographs and the prices as the only things competing for the eye, and
+   * keeps the brand colour as something the card does when you reach for it.
+   */
+  .pc-add {
+    @apply flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-ink
+           bg-ink px-4 py-3.5 text-btn font-semibold uppercase text-paper
+           transition-colors duration-300 hover:bg-brand-lime hover:text-ink;
   }
-
-  /* The outlined row at the foot of the card. */
-  .pc-box {
-    @apply flex w-full items-center justify-center gap-2 rounded-[3px] border px-3 py-2
-           text-btn font-semibold uppercase transition-colors duration-300;
-    border-color: var(--pc-rule);
-    color: var(--pc-ink);
+  /* Confirmation holds on lime whether or not the pointer is still there. */
+  .pc-add[data-added='true'],
+  .pc-add[data-added='true']:hover {
+    @apply bg-brand-lime text-ink;
   }
 
   /* Image cover wrapper used for reveal masks + hover zoom. */

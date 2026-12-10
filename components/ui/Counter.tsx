@@ -1,12 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import {
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  animate,
-} from 'framer-motion';
+import { useInView, useMotionValue, animate } from 'framer-motion';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 
 /**
  * Count-up on scroll into view. Preserves decimals (e.g. 1.3) and only
@@ -25,7 +21,7 @@ export function Counter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const mv = useMotionValue(0);
   const dp = decimals ?? (Number.isInteger(value) ? 0 : 1);
 

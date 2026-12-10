@@ -152,9 +152,7 @@ export function Assurances() {
               border is what the band is built to carry. */}
           <Link href={assurances.cta.href} className="btn-primary">
             {assurances.cta.label}
-          </Link>
-          <p className="mt-5 text-micro font-normal text-ink/70">{assurances.note}</p>
-        </div>
+          </Link>        </div>
       </div>
     </section>
   );

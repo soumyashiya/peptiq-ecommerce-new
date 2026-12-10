@@ -8,7 +8,18 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
       // Keep transactional / account funnels out of the index.
-      disallow: ['/cart', '/checkout', '/order/', '/login', '/register'],
+      disallow: [
+        '/cart',
+        '/checkout',
+        '/order/',
+        '/login',
+        '/register',
+        '/forgot-password',
+        // Only ever reached from an emailed one-hour token; the page sets its
+        // own `noindex` too, which this cannot do (forgot-password is a client
+        // component, so it can't export metadata).
+        '/reset-password',
+      ],
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
     host: BASE_URL,

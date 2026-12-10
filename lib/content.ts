@@ -10,6 +10,25 @@
 
 export const brand = {
   name: 'Peptiq',
+  /**
+   * The storefront identifier the order service knows this site by — sent as
+   * the `X-Storefront` header on every call (see lib/api.ts) and as
+   * `storeDomain` in the bodies that accept it.
+   *
+   * It is NOT free text and NOT necessarily the site's public URL. The order
+   * service keeps a fixed key per storefront and Peptiq's is `peptiqlabs.io`;
+   * the siblings are jupyterlabs.net, liorahealthcare.com, vyralabs.co,
+   * zyrahealthcare.com, noverafitness.com, lumivexlabs.co, vorahealthcare.com,
+   * luxenlabs.shop and peptivalabs.uk. Send anything else and the request is
+   * attributed to the default store, so order confirmations and password
+   * resets go out Alluvi-branded with links to alluvi.store.
+   *
+   * Note `SITE_URL` (app/layout.tsx, shop, the PDP) and `email` below still
+   * say peptiq.org. Those are the public site and contact addresses, which is
+   * a separate question from the key the order service recognises — but the
+   * two disagreeing is worth resolving.
+   */
+  domain: 'peptiqlabs.io',
   suffix: '',
   // Small spaced line under the header wordmark.
   sub: 'RESEARCH',
@@ -82,7 +101,8 @@ export const hero = {
   footerLeft: 'ADVANCING DISCOVERY',
   footerRight: 'THROUGH PEPTIQ RESEARCH',
   primaryCta: { label: 'Shop all', href: '/shop' },
-  secondaryCta: { label: 'Discover our process', href: '#process' },
+  // `shortLabel` is the phone label, where the two CTAs sit side by side.
+  secondaryCta: { label: 'Discover our process', shortLabel: 'Our process', href: '#process' },
   // Subject sits right-of-centre, leaving the left third open for the copy
   // stack — Hero.tsx pins the crop with `object-[70%_center]` to keep it there.
   image: '/images/hero1.jpg',

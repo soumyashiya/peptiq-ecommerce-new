@@ -56,7 +56,7 @@ export function Bestsellers() {
               type="button"
               onClick={() => setShowAll((open) => !open)}
               aria-expanded={showAll}
-              className="btn-secondary shrink-0 whitespace-nowrap"
+              className="btn-secondary hidden shrink-0 whitespace-nowrap sm:inline-flex"
             >
               {showAll ? 'Show less' : merch.bestsellers.cta}
               <svg
@@ -77,9 +77,9 @@ export function Bestsellers() {
           )}
         </div>
 
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-12">
           {expanded ? (
-            <Rail label="Bestselling research peptides" footnote={`${items.length} lines`}>
+            <Rail label="Bestselling research peptides">
               {visible.map((product) => (
                 <div
                   key={product.slug}
@@ -123,14 +123,39 @@ export function Bestsellers() {
                   />
                 ))}
               </div>
-              <p className="mt-8 text-micro font-normal uppercase tracking-[0.12em] text-muted">
-                {`${visible.length} of ${items.length} lines`}
-              </p>
             </>
           )}
         </div>
 
-        <p className="mt-10 border-t border-line pt-6 text-micro font-normal text-muted">
+        {/* Phones: the toggle sits under the cards, full width, where the thumb
+            is after the preview — beside the heading it stranded on its own
+            line between the title and the products. */}
+        {canExpand && (
+          <button
+            type="button"
+            onClick={() => setShowAll((open) => !open)}
+            aria-expanded={showAll}
+            className="btn-secondary mt-8 w-full whitespace-nowrap sm:hidden"
+          >
+            {showAll ? 'Show less' : merch.bestsellers.cta}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+              className={`transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`}
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        )}
+
+        <p className="mt-10 text-micro font-normal text-muted">
           {compliance.productDisclaimerShort}
         </p>
       </div>

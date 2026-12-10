@@ -16,6 +16,8 @@ const featureBullets = [
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
+  /** Normalised address the link was requested for — shown in the confirmation. */
+  const [sentTo, setSentTo] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -23,7 +25,8 @@ export default function ForgotPasswordPage() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+    const address = email.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(address)) {
       setError('Please enter a valid email address.');
       return;
     }
@@ -31,13 +34,48 @@ export default function ForgotPasswordPage() {
     try {
       const res = await apiFetch<ForgotResponse>('/api/auth/forgot-password', {
         method: 'POST',
-        json: { email: email.trim().toLowerCase() },
+        /*
+         * `storeDomain` names the storefront, which decides both the sending
+         * brand and where the link points: a match gets
+         * `https://<domain>/reset-password?token=…`. There is no fallback —
+         * when nothing matches (localhost, a preview deploy) the service still
+         * answers 200 and sends no mail at all, so this field is what makes
+         * the flow work anywhere but the live domain.
+         * See the API reference §POST /api/auth/forgot-password.
+         */
+        json: { email: address, storeDomain: brand.domain },
         auth: false,
       });
-      if (res?.success) setSent(true);
-      else setError(res?.message || 'Could not send reset email. Please try again.');
+
+      /*
+       * A registered and an unregistered address both answer 200
+       * `success: true` — deliberately, so this form can't be used to discover
+       * who holds an account. Only `message` differs, and surfacing that
+       * difference would undo the protection, so the confirmation below is
+       * worded to cover both cases and the raw message is logged in
+       * development only. A 200 here is not proof an email was sent.
+       */
+      if (process.env.NODE_ENV !== 'production') {
+        console.info('[forgot-password]', res?.message ?? '(no message)');
+      }
+
+      if (res?.success) {
+        setSentTo(address);
+        setSent(true);
+      } else {
+        setError(res?.message || 'Could not send reset email. Please try again.');
+      }
     } catch (e) {
       const err = e as ApiError;
+      /*
+       * Trips after only a few requests per IP and is easy to reach through
+       * the "Use a different email" retry. The window isn't documented, so the
+       * copy doesn't promise a specific one.
+       */
+      if (err.status === 429) {
+        setError('Too many requests. Wait a few minutes, then ask for another link.');
+        return;
+      }
       setError(err.message || 'Could not send reset email. Please try again.');
     } finally {
       setSubmitting(false);
@@ -172,7 +210,7 @@ export default function ForgotPasswordPage() {
               </h1>
               <p className="mt-3 text-body text-muted">
                 {sent
-                  ? `We've sent a reset link to ${email}. Follow the instructions in the email to choose a new password.`
+                  ? `If an account exists for ${sentTo}, a reset link is on its way. It expires in an hour and can be used once.`
                   : 'Enter the email associated with your account and we will send a reset link.'}
               </p>
             </div>
@@ -245,6 +283,8 @@ export default function ForgotPasswordPage() {
                   onClick={() => {
                     setSent(false);
                     setEmail('');
+                    setSentTo('');
+                    setError(null);
                   }}
                   className="text-micro font-medium text-brand-teal hover:text-brand"
                 >

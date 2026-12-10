@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 
-const BARE_ROUTES = ['/login', '/register', '/forgot-password'];
+const BARE_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password'];
 
 export function ChromeShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '';

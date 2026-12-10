@@ -30,7 +30,7 @@ export default function PolicyPage({ params }: Params) {
   if (!policy) notFound();
 
   return (
-    <main className="pt-28 md:pt-32">
+    <main className="pt-[7.75rem] md:pt-36">
       <div className="frame pb-section-sm md:pb-section">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-micro text-muted">
@@ -73,7 +73,7 @@ export default function PolicyPage({ params }: Params) {
           Not for human or veterinary consumption. Questions? Email{' '}
           <a
             href={`mailto:${brand.email}`}
-            className="text-brand-teal underline underline-offset-2"
+            className="font-semibold text-brand-teal transition-opacity hover:opacity-70"
           >
             {brand.email}
           </a>

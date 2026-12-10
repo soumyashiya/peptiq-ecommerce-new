@@ -28,6 +28,9 @@ function Stars({ n }: { n: number }) {
   );
 }
 
+/** The track's start padding — non-zero on phones, where it bleeds to the screen edge. */
+const padStart = (el: HTMLElement) => parseFloat(getComputedStyle(el).paddingLeft) || 0;
+
 export function News() {
   const trackRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
@@ -42,7 +45,7 @@ export function News() {
       let best = 0;
       let bestDist = Infinity;
       cards.forEach((c, i) => {
-        const d = Math.abs(c.offsetLeft - el.offsetLeft - el.scrollLeft);
+        const d = Math.abs(c.offsetLeft - el.offsetLeft - padStart(el) - el.scrollLeft);
         if (d < bestDist) {
           bestDist = d;
           best = i;
@@ -60,7 +63,7 @@ export function News() {
   const goTo = useCallback((i: number) => {
     const el = trackRef.current;
     const card = el?.children[i] as HTMLElement | undefined;
-    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' });
+    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft - padStart(el), behavior: 'smooth' });
   }, []);
 
   return (
@@ -72,19 +75,25 @@ export function News() {
     >
       <div className="frame">
         <Reveal>
-          <h2 className="mx-auto max-w-[24ch] text-balance text-center t-h1 text-ink">{news.title}</h2>
+          {/* One step down on phones: at the h1 floor "The quality Peptiq"
+              ran to the screen edges. */}
+          <h2 className="mx-auto max-w-[24ch] text-balance text-center t-h1 text-ink max-sm:text-[clamp(1.875rem,8.5vw,2.5rem)]">{news.title}</h2>
         </Reveal>
 
         <Reveal delay={0.1}>
           <ul
             ref={trackRef}
             aria-label="Customer reviews"
-            className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] md:mt-16 [&::-webkit-scrollbar]:hidden"
+            // Phones: the track bleeds to the screen edge (-mx-6 cancels the
+            // frame gutter, px-6 + scroll-px-6 restore it for the snap
+            // position), so the next card peeks in from the edge of the
+            // screen instead of being sliced off 24px short of it.
+            className="-mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-12 sm:scroll-px-0 sm:gap-5 sm:px-0 md:mt-16 [&::-webkit-scrollbar]:hidden"
           >
             {news.items.map((t, i) => {
               const isOpen = open === i;
               return (
-                <li key={t.name} className="w-[70%] flex-none snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]">
+                <li key={t.name} className="w-[78%] flex-none snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]">
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : i)}
@@ -96,7 +105,7 @@ export function News() {
                       src={t.avatar}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 70vw"
+                      sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 78vw"
                       className="object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
                     />
 
@@ -114,9 +123,9 @@ export function News() {
                     </span>
 
                     {/* Name tag */}
-                    <span className="absolute bottom-0 left-0 bg-paper px-5 py-4 pr-10">
-                      <span className="block text-[1.0625rem] font-bold text-ink md:text-h3">{t.name}</span>
-                      <span className="mt-1 block text-micro text-muted">
+                    <span className="absolute bottom-0 left-0 max-w-[85%] bg-paper px-4 py-3 pr-6 sm:px-5 sm:py-4 sm:pr-10">
+                      <span className="block text-[1rem] font-bold text-ink sm:text-[1.0625rem] md:text-h3">{t.name}</span>
+                      <span className="mt-0.5 block text-[0.75rem] leading-snug text-muted sm:mt-1 sm:text-micro">
                         {t.role} · {t.org}
                       </span>
                     </span>

@@ -20,7 +20,7 @@ export default function TrackOrderPage() {
   };
 
   return (
-    <main className="pt-24 md:pt-32">
+    <main className="pt-[7.75rem] md:pt-36">
       <div className="frame grid min-h-[70vh] place-items-center pb-section-sm md:pb-section">
         <div className="w-full max-w-[460px]">
           <Link

@@ -15,7 +15,7 @@ export default function WishlistPage() {
   const items = getProducts(slugs);
 
   return (
-    <main className="pt-28 md:pt-32">
+    <main className="pt-[7.75rem] md:pt-36">
       <div className="frame pb-section-sm md:pb-section">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-micro text-muted">
           <Link href="/" className="transition-colors hover:text-brand-teal">
@@ -36,7 +36,7 @@ export default function WishlistPage() {
             <button
               type="button"
               onClick={clear}
-              className="text-micro font-medium text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+              className="text-micro font-medium text-muted transition-colors hover:text-ink"
             >
               Clear wishlist
             </button>

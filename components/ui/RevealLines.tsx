@@ -1,7 +1,8 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { motion, useReducedMotion, Variants } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 
 /**
  * Masked line reveal for headings.
@@ -39,7 +40,7 @@ export function RevealLines({
   delay?: number;
   stagger?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   const container: Variants = {
     hidden: {},

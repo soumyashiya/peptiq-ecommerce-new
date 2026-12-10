@@ -1,7 +1,8 @@
 'use client';
 
 import { ReactNode, useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 
 /**
  * Lightweight parallax: translates a layer on the Y axis as it passes
@@ -17,7 +18,7 @@ export function Parallax({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],

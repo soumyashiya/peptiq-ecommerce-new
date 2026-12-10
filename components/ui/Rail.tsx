@@ -67,10 +67,12 @@ export function Rail({
         {children}
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-6">
-        <p className="text-micro font-normal uppercase tracking-[0.12em] text-muted">
-          {footnote}
-        </p>
+      <div className={`mt-8 flex items-center gap-6 ${footnote ? 'justify-between' : 'justify-end'}`}>
+        {footnote && (
+          <p className="text-micro font-normal uppercase tracking-[0.12em] text-muted">
+            {footnote}
+          </p>
+        )}
         <div className="flex items-center gap-2">
           <RailButton label="Previous" disabled={atStart} onClick={() => nudge(-1)} flip />
           <RailButton label="Next" disabled={atEnd} onClick={() => nudge(1)} />

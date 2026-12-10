@@ -103,7 +103,7 @@ export default function ProductPage({ params }: Params) {
   };
 
   return (
-    <main className="pt-28 md:pt-32">
+    <main className="pt-[7.75rem] md:pt-36">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -263,7 +263,7 @@ export default function ProductPage({ params }: Params) {
             <h2 className="t-h2">Related products</h2>
             <Link
               href="/#products"
-              className="link-underline hidden text-body font-medium uppercase tracking-[0.08em] text-brand-teal sm:inline-flex"
+              className="btn-secondary hidden shrink-0 !px-7 !py-3.5 sm:inline-flex"
             >
               View all
             </Link>

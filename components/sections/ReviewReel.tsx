@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import Image from 'next/image';
-import { useReducedMotion } from 'framer-motion';
+
 import { reviewReel } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
+import { useSafeReducedMotion } from '@/components/ui/useSafeReducedMotion';
 
 /**
  * Video review reel: a centred lead over a full-bleed, continuously moving
@@ -143,14 +144,14 @@ function Card({
 export function ReviewReel() {
   // Key (`copy-index`) of the card currently playing with sound, or null.
   const [playing, setPlaying] = useState<string | null>(null);
-  const reduce = !!useReducedMotion();
+  const reduce = !!useSafeReducedMotion();
   const copies = reduce ? [0] : [0, 1];
 
   return (
     <section id="reviews" className="scroll-mt-28 py-section-sm">
       <div className="frame">
         <Reveal className="text-center">
-          <span className="pill-eyebrow">
+          <span className="pill-eyebrow max-sm:flex-col max-sm:gap-1.5 max-sm:rounded-[1.25rem] max-sm:px-4 max-sm:py-2.5 max-sm:text-[0.6875rem] max-sm:tracking-[0.08em]">
             <span className="flex gap-0.5" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (
                 <svg key={i} width="13" height="13" viewBox="0 0 24 24" className="fill-brand">
@@ -158,9 +159,9 @@ export function ReviewReel() {
                 </svg>
               ))}
             </span>
-            {reviewReel.pill}
+            <span className="whitespace-nowrap">{reviewReel.pill}</span>
           </span>
-          <h2 className="mx-auto mt-6 max-w-[18ch] text-balance t-h1 text-ink">{reviewReel.title}</h2>
+          <h2 className="mx-auto mt-6 max-w-[18ch] text-balance t-h1 text-ink max-sm:text-[clamp(1.875rem,9vw,2.5rem)]">{reviewReel.title}</h2>
           <p className="mx-auto mt-4 max-w-[44ch] text-body font-medium text-ink/65">
             {reviewReel.subtitle}
           </p>

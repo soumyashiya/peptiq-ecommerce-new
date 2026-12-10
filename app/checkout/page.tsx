@@ -8,7 +8,7 @@ import { useCart } from '@/components/cart/CartProvider';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { apiFetch, ApiError } from '@/lib/api';
 import { useModal } from '@/components/ui/useModal';
-import { compliance } from '@/lib/content';
+import { brand, compliance } from '@/lib/content';
 
 const NOOP = () => {};
 
@@ -58,29 +58,32 @@ function Field({
 type Confirmed = { orderNumber: string; total: number; email: string };
 
 type PromoResponse = { ok: boolean; valid: boolean; percent: number };
-type ConfirmedOrderItem = {
-  name: string;
-  sku: string | null;
-  quantity: number;
-  unitPrice: number;
-  lineTotal: number;
-};
+
+/**
+ * What `POST /api/user-orders` actually returns — see user-order-api-new.md
+ * §Orders. This is the WHOLE response; the service does not echo the order
+ * back.
+ *
+ * It previously declared fifteen fields here (customerEmail, items, total,
+ * shippingAddress…) and read the confirmation email and the success screen
+ * out of them. None of them exist, so every one was `undefined` at runtime
+ * and `res.items.map(...)` threw a TypeError inside the try block — surfacing
+ * to the customer as "Could not place order" on an order that had in fact
+ * been created. Anything the confirmation screen needs now comes from what
+ * was submitted, which is the only thing this page can still see.
+ *
+ * `orderId` is a STRING despite the name: the doc notes both fields carry the
+ * same order-number value, not a numeric database id.
+ */
 type UserOrderResponse = {
   success: boolean;
-  orderId: number;
+  orderId: string;
   orderNumber: string;
-  customerName: string;
-  customerEmail: string;
-  phone: string;
-  shippingAddress: string;
-  shippingCity: string;
-  shippingPostcode: string;
-  shippingCountry: string;
-  currency: string;
-  subtotal: number;
-  discountAmount: number;
-  total: number;
-  items: ConfirmedOrderItem[];
+  email_debug?: {
+    paymentLinkCreated?: boolean;
+    orderConfirmation?: { attempted?: boolean; ok?: boolean; error?: string | null };
+    paymentCapture?: { attempted?: boolean; ok?: boolean; error?: string | null };
+  };
 };
 
 export default function CheckoutPage() {
@@ -174,9 +177,33 @@ export default function CheckoutPage() {
       subtotal,
       discountAmount: discount,
       total,
-      promoCode: promoAppliedCode || null,
+      /*
+       * Sent explicitly so the confirmation email prints the real figures.
+       * Left out, the service derives shipping as `total − subtotal + discount`
+       * and sets tax to 0 (user-order-api-new.md §Orders). That happens to
+       * agree with this basket today because shipping is 0, but it would stop
+       * agreeing the moment a delivery charge exists.
+       */
+      shipping,
+      tax: 0,
+      /*
+       * Empty string rather than null for "no promo". The service recognises
+       * `""`, `"-"` and `"none"` as absent; `null` is not on that list and
+       * falls through to the promo lookup.
+       */
+      promoCode: promoAppliedCode || '',
       promoDiscount: promoAppliedCode ? promoPercent : 0,
       payment_method: 'manual' as const,
+      /*
+       * Names the storefront so the backend brands its confirmation email as
+       * Peptiq. The service normally reads the brand off the browser's Origin
+       * header, but an Origin it does not recognise — localhost, a Vercel
+       * preview, any host not yet in its `domains` table — is attributed to
+       * DEFAULT_DOMAIN_NAME and the customer gets an Alluvi-branded email
+       * instead. Sending it explicitly is harmless where Origin already
+       * works. See user-order-api-new.md §For storefront developers: emails.
+       */
+      storeDomain: brand.domain,
     };
 
     try {
@@ -187,39 +214,35 @@ export default function CheckoutPage() {
       });
       if (!res?.orderNumber) throw new Error('Missing order number in response');
 
-      // Fires the shared-email order confirmation using the order details
-      // the backend echoes back — not the raw form fields — so the email
-      // always reflects what was actually persisted. Best-effort: a failure
-      // here must never surface as a checkout error.
-      fetch('/api/send-order-confirmation', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customer: { name: res.customerName, email: res.customerEmail },
-          order: {
-            orderNumber: res.orderNumber,
-            currency: res.currency,
-            items: res.items.map((it) => ({
-              name: it.name,
-              quantity: it.quantity,
-              price: it.unitPrice,
-            })),
-            subtotal: res.subtotal,
-            shipping,
-            tax: 0,
-            discount: res.discountAmount,
-            total: res.total,
-            shippingAddress: [res.shippingAddress, res.shippingCity, res.shippingPostcode, res.shippingCountry]
-              .filter(Boolean)
-              .join(', '),
-          },
-        }),
-      }).catch((err) => console.error('[checkout] order confirmation email failed:', err));
+      /*
+       * No confirmation email is sent from here, deliberately.
+       *
+       * `POST /api/user-orders` fires the order-confirmation and payment
+       * reminder itself as part of the same transaction, and the doc is
+       * explicit that a storefront must not send its own: "keeping both sends
+       * the customer two emails" (user-order-api-new.md §For storefront
+       * developers: emails). `storeDomain` in the body above is what brands
+       * that email as Peptiq.
+       *
+       * `email_debug` in the response reports what it sent; it is typed above
+       * so it can be read in the Network tab when an email goes missing.
+       */
+      if (res.email_debug?.orderConfirmation?.ok === false) {
+        console.warn(
+          '[checkout] backend reported the confirmation email failed:',
+          res.email_debug.orderConfirmation.error,
+        );
+      }
 
+      /*
+       * Built from what was submitted, not from the response: the service
+       * returns only `{ success, orderId, orderNumber, email_debug }` and
+       * echoes nothing else back.
+       */
       setConfirmed({
         orderNumber: res.orderNumber,
-        total: res.total,
-        email: res.customerEmail,
+        total,
+        email,
       });
       clear();
     } catch (e) {
@@ -233,7 +256,7 @@ export default function CheckoutPage() {
   /* ── Empty cart ── */
   if (items.length === 0 && !confirmed) {
     return (
-      <main className="pt-28 md:pt-32">
+      <main className="pt-[7.75rem] md:pt-36">
         <div className="frame flex min-h-[60vh] flex-col items-center justify-center py-section-sm text-center">
           <h1 className="t-h2">Your cart is empty</h1>
           <p className="mt-4 t-lead text-muted">
@@ -252,7 +275,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="pt-24 md:pt-28">
+    <main className="pt-[7.75rem] md:pt-36">
       <div className="frame pb-section-sm md:pb-section">
         <div className="flex items-center gap-4 text-micro">
           <Link
@@ -268,7 +291,7 @@ export default function CheckoutPage() {
 
         <form
           onSubmit={placeOrder}
-          className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16"
+          className="mt-8 grid grid-cols-1 gap-10 sm:mt-12 lg:grid-cols-12 lg:gap-16"
         >
           {/* Details */}
           <div className="lg:col-span-7">
@@ -397,7 +420,7 @@ export default function CheckoutPage() {
                       />
                     </div>
                     <div className="flex min-w-0 flex-1 flex-col">
-                      <span className="text-body font-medium leading-snug text-ink">
+                      <span className="break-words text-body font-medium leading-snug text-ink">
                         {it.name}
                       </span>
                       <span className="mt-0.5 text-micro text-muted">
@@ -425,7 +448,7 @@ export default function CheckoutPage() {
                     aria-label="Promo code"
                     aria-invalid={promoError ? true : undefined}
                     aria-describedby={promoError ? 'promo-error' : undefined}
-                    className="h-11 flex-1 rounded-full border border-transparent bg-mist/60 px-4 text-body text-ink placeholder:text-muted outline-none transition-all duration-200 focus:border-ink/20 focus:ring-4 focus:ring-ink/5"
+                    className="h-11 min-w-0 flex-1 rounded-full border border-transparent bg-mist/60 px-4 text-body text-ink placeholder:text-muted outline-none transition-all duration-200 focus:border-ink/20 focus:ring-4 focus:ring-ink/5"
                   />
                   <button
                     type="button"
@@ -433,7 +456,7 @@ export default function CheckoutPage() {
                     disabled={
                       !promo.trim() || promoLoading || promo.trim().toUpperCase() === promoAppliedCode
                     }
-                    className="h-11 rounded-full border border-line bg-paper px-5 text-micro font-medium text-ink transition-colors hover:border-ink/40 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="h-11 flex-none rounded-full border border-line bg-paper px-5 text-micro font-medium text-ink transition-colors hover:border-ink/40 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {promoLoading
                       ? '…'

@@ -3,13 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  type Product,
-  type ProductCategory,
-  supply,
-  supplyPricing,
-  shopControls,
-} from '@/lib/content';
+import { type Product, supply, supplyPricing } from '@/lib/content';
 import { useCart } from '@/components/cart/CartProvider';
 import { formatPrice } from '@/lib/format';
 import { useWishlist } from '@/components/wishlist/WishlistProvider';
@@ -19,32 +13,37 @@ import { useWishlist } from '@/components/wishlist/WishlistProvider';
  * so a change to card behaviour lands everywhere at once.
  *
  * ── The treatment ──────────────────────────────────────────────────────────
- * A warm editorial card: cream surface, tall square-cornered image, a
- * letterspaced serif name paired with a bronze price, then hairline meta. All
- * of its colours and the serif are scoped to `.product-card` in globals.css
+ * A white panel on the lavender page: mounted square photograph, then the name
+ * on its own full-width line, what the thing is in prose, and a footer where
+ * the price and the supply saving share one rule-topped row above a single
+ * lime pill. All of its colours are scoped to `.product-card` in globals.css
  * and are not site tokens — see the note there.
  *
  * Reading order, which is also the buying order:
- *   image  →  name + price  →  what it is  →  strength  →  saving  →  add
+ *   image  →  name  →  what it is  →  price + saving  →  add
  *
- * ── Two deliberate departures from the reference comp ──────────────────────
- * 1. STARS. The comp shows five filled stars. `Product.rating` is unset across
- *    the whole catalogue on purpose (see its doc comment) — publishing an
- *    unverifiable average is exactly what this brand must not do. The stars
- *    render only when real review data exists, so today that row shows the
- *    strength chip alone. Populate `rating`/`reviewCount` and they appear.
+ * ── What is deliberately not on the card ───────────────────────────────────
+ * 1. STRENGTH. Every product name ends with its strength ("Retatrutide 40mg"),
+ *    so the chip that used to sit under the meta line said it a second time
+ *    while the meta line said it a third. The one product whose strength adds
+ *    anything — the "40mg (20 / 20)" blend split — says it on its PDP, which
+ *    is where a split belongs.
  *
- * 2. ADD TO BAG. The comp has no add control; it ends on the savings box.
- *    Dropping quick-add would take the action off every rail and the shop
- *    grid, so the savings line stays as the outlined box and the add button
- *    sits below it in the same geometry. It is a real button, not a hover
- *    reveal, so touch and keyboard reach it without a pointer.
+ * 2. CATEGORY. It led the meta line in uppercase, and it is the filter tab you
+ *    are already standing in on the shop, or the rail you are already in on
+ *    the homepage. Dropping it lets the tagline hold one clean line.
+ *
+ * 3. STARS. `Product.rating` is unset across the whole catalogue on purpose
+ *    (see its doc comment) — publishing an unverifiable average is exactly
+ *    what this brand must not do. The row renders only when real review data
+ *    exists. Populate `rating`/`reviewCount` and it appears.
+ *
+ * ADD TO BAG has no equivalent in the reference comp, which ends on the
+ * savings box. Dropping quick-add would take the action off every rail and the
+ * shop grid, so it stays — as the card's only button, with the saving demoted
+ * to a line of text beside the price. It is a real button, not a hover reveal,
+ * so touch and keyboard reach it without a pointer.
  */
-
-/** Category copy, taken from the shop's own filter labels so the two never drift. */
-const CATEGORY_LABEL = Object.fromEntries(
-  shopControls.categories.map((c) => [c.value, c.label]),
-) as Record<ProductCategory, string>;
 
 /**
  * Default `sizes`, matching `.product-grid`'s track count at each breakpoint
@@ -141,8 +140,6 @@ export function ProductCard({
   }
 
   return (
-    // No surface, no padding, no shadow — a drop-shadow needs a card edge to
-    // fall from, so the hover affordance lives on the photograph instead.
     <article className="product-card group flex h-full flex-col">
       <div className="pc-media">
         <Link href={href} aria-label={product.name} className="block h-full w-full">
@@ -156,13 +153,12 @@ export function ProductCard({
           />
         </Link>
 
-        {/* Paper, not the card surface — there is no card surface any more, and
-            the badge sits on the photograph regardless. */}
+        {/* Ink, not paper: the card behind the photograph is white now, so a
+            white badge dissolved wherever the shot was light. Tracked tighter
+            than the `label` token's 0.13em — at this size a badge wants to be
+            a small dense mark, not a spaced-out word. */}
         {product.badge && (
-          <span
-            className="pointer-events-none absolute left-3 top-3 rounded-[2px] bg-paper px-2.5 py-1 text-label font-medium uppercase tracking-[0.16em]"
-            style={{ color: 'var(--pc-ink)' }}
-          >
+          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-label font-semibold uppercase tracking-[0.09em] text-paper">
             {product.badge}
           </span>
         )}
@@ -176,7 +172,7 @@ export function ProductCard({
             wished ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`
           }
           aria-pressed={wished}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ink/45 text-paper backdrop-blur-sm transition-colors duration-300 hover:bg-ink/70"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ink/40 text-paper backdrop-blur-sm transition-colors duration-300 hover:bg-ink/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
         >
           <svg
             width="16"
@@ -193,79 +189,60 @@ export function ProductCard({
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col pt-3.5">
-        {/* Name and price share a baseline — the two things being compared
-            across a row of cards. */}
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="pc-name min-w-0">
-            <Link href={href} className="transition-opacity duration-300 hover:opacity-65">
-              {product.name}
-            </Link>
-          </h3>
-          <span className="pc-price shrink-0">{formatPrice(product.price)}</span>
-        </div>
+      {/* The text block is inset a further 10px inside the card's own 12px, so
+          the copy sits ~22px from the edge while the photograph sits 12px from
+          it. Equal insets would crowd the type and waste the photograph. */}
+      <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-5">
+        <h3 className="pc-name">
+          <Link href={href} className="transition-opacity duration-300 hover:opacity-65">
+            {product.name}
+          </Link>
+        </h3>
 
-        <p className="pc-meta mt-1.5">
-          {CATEGORY_LABEL[product.category]} · {product.tagline}
-        </p>
+        <p className="pc-tagline mt-1.5">{product.tagline}</p>
 
-        <div className="mt-2.5 flex items-center justify-between gap-3">
-          <span className="pc-chip">{product.strength}</span>
-
-          {/* Rendered only when real review data exists — see Product.rating. */}
-          {typeof product.rating === 'number' && (
-            <span
-              className="flex items-center gap-0.5"
-              aria-label={`${product.rating} out of 5 stars`}
-            >
-              {Array.from({ length: 5 }).map((_, i) => (
-                <svg
-                  key={i}
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  aria-hidden
-                  style={{
-                    fill: i < Math.round(product.rating as number) ? 'var(--pc-accent)' : 'var(--pc-rule)',
-                  }}
-                >
-                  <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z" />
-                </svg>
-              ))}
-            </span>
-          )}
-        </div>
-
-        {/* `mt-auto` pins the action block to the foot so cards of unequal copy
-            length still align along the same baseline. */}
-        <div className="mt-auto space-y-1.5 pt-3.5">
-          <p className="pc-box" style={{ color: 'var(--pc-muted)' }}>
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-            >
-              <path d="M10 3h4M11 3v6.2L5.8 18A2 2 0 0 0 7.5 21h9a2 2 0 0 0 1.7-3L13 9.2V3" />
-            </svg>
-            Save {formatPrice(saving)} with {supply.shortName}
-          </p>
-
-          <button
-            type="button"
-            onClick={quickAdd}
-            className="pc-box"
-            style={
-              added
-                ? { background: 'var(--pc-accent)', borderColor: 'var(--pc-accent)', color: '#fff' }
-                : { background: 'var(--pc-ink)', borderColor: 'var(--pc-ink)', color: '#fff' }
-            }
+        {/* Rendered only when real review data exists — see Product.rating. */}
+        {typeof product.rating === 'number' && (
+          <span
+            className="mt-2 flex items-center gap-0.5"
+            aria-label={`${product.rating} out of 5 stars`}
           >
+            {Array.from({ length: 5 }).map((_, i) => (
+              <svg
+                key={i}
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                aria-hidden
+                style={{
+                  fill: i < Math.round(product.rating as number) ? 'var(--pc-accent)' : 'var(--pc-rule)',
+                }}
+              >
+                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z" />
+              </svg>
+            ))}
+          </span>
+        )}
+
+        {/* `mt-auto` is what lines the footers up across a row when one name
+            wraps and its neighbours don't. */}
+        <div className="mt-auto pt-6">
+          {/* Money and the saving on it, on one rule-topped row. The rule is
+              the only structure the footer needs — it separates the copy from
+              the commercial terms without boxing either of them. */}
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t pt-4"
+            style={{ borderColor: 'var(--pc-rule)' }}
+          >
+            <span className="pc-price">{formatPrice(product.price)}</span>
+            {/* No icon. The flask that used to lead this line was 13px beside a
+                26px price and read as a smudge; the sentence says it already. */}
+            <span className="pc-save">
+              Save {formatPrice(saving)} with {supply.shortName}
+            </span>
+          </div>
+
+          <button type="button" onClick={quickAdd} className="pc-add mt-4" data-added={added}>
             {added ? (
               <>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

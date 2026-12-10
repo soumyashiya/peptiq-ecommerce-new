@@ -39,7 +39,8 @@ export default function ShopPage() {
   };
 
   return (
-    <main className="pt-28 md:pt-32">
+    // Header is 104px on phones (32 ticker + 72 bar) and 116px from md.
+    <main className="pt-[7.75rem] md:pt-36">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -55,17 +56,19 @@ export default function ShopPage() {
         </nav>
 
         {/* Hero */}
-        <header className="mt-10 max-w-3xl lg:mt-14">
+        {/* Phones: heading and intro one step down, so the category tabs and
+            the first products show without scrolling past a screen of copy. */}
+        <header className="mt-6 max-w-3xl sm:mt-10 lg:mt-14">
           <p className="text-label font-medium uppercase tracking-[0.12em] text-brand-teal">
             {shop.label}
           </p>
-          <h1 className="mt-4 t-h1">{shop.title}</h1>
-          <p className="mt-4 t-lead text-muted">{shop.subtitle}</p>
+          <h1 className="mt-3 t-h1 max-sm:text-[clamp(1.875rem,8.5vw,2.5rem)] sm:mt-4">{shop.title}</h1>
+          <p className="mt-3 t-lead text-muted max-sm:text-[0.9375rem] max-sm:leading-[1.6] sm:mt-4">{shop.subtitle}</p>
         </header>
 
         {/* Grid — ShopGrid reads its filters from the URL via useSearchParams,
             which needs a Suspense boundary to keep this page statically rendered. */}
-        <div className="mt-14 lg:mt-16">
+        <div className="mt-8 sm:mt-14 lg:mt-16">
           <Suspense
             fallback={
               <div className="flex min-h-[40vh] items-center justify-center">

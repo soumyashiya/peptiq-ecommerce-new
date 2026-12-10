@@ -54,14 +54,15 @@ export function Contact() {
   return (
     <section id="contact" className="scroll-mt-28 py-section-sm">
       <div className="frame">
-        <div className="relative grid items-end gap-6 overflow-hidden rounded-[2rem] bg-paper/70 ring-1 ring-line md:grid-cols-[1.05fr_1fr]">
-          <Reveal className="relative z-10 self-center px-6 py-10 sm:px-10 md:py-12 lg:px-16">
-            <h2 className="max-w-[30ch] text-balance t-h2-sm text-ink">
+        <div className="relative grid items-end gap-0 overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] md:gap-6 bg-paper/70 ring-1 ring-line md:grid-cols-[1.05fr_1fr]">
+          <Reveal className="relative z-10 self-center px-5 py-8 sm:px-10 sm:py-10 md:py-12 lg:px-16">
+            <h2 className="max-w-[30ch] text-balance t-h2-sm text-ink max-sm:text-[1.375rem] max-sm:leading-[1.2]">
               {contact.statement}
             </h2>
 
-            <form onSubmit={onSubmit} noValidate className="mt-9 max-w-md">
-              <div className="flex gap-2">
+            <form onSubmit={onSubmit} noValidate className="mt-6 max-w-md sm:mt-9">
+              {/* Stacked on phones: inside the card's padding there is not room for a field and a pill side by side. */}
+              <div className="flex flex-col gap-2 min-[480px]:flex-row">
                 <input
                   type="email"
                   required
@@ -70,12 +71,15 @@ export function Contact() {
                   placeholder={contact.emailPlaceholder}
                   aria-label="Email address"
                   disabled={busy}
-                  className="h-[3.25rem] min-w-0 flex-1 rounded-full px-5 border border-line bg-paper px-4 text-body text-ink outline-none transition-colors placeholder:text-muted focus:border-brand disabled:opacity-50"
+                  // `flex-1` only once the row is horizontal: in the stacked
+                  // column its 0% basis overrode the height and crushed the
+                  // field to a sliver.
+                  className="h-[3.25rem] w-full min-w-0 flex-none rounded-full min-[480px]:flex-1 border border-line bg-paper px-5 text-body text-ink outline-none transition-colors placeholder:text-muted focus:border-brand disabled:opacity-50"
                 />
                 <button
                   type="submit"
                   disabled={busy || !email.trim()}
-                  className="btn-primary !px-7 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0"
+                  className="btn-primary w-full flex-none !px-7 min-[480px]:w-auto disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0"
                 >
                   {state.kind === 'submitting' ? 'Joining…' : contact.join}
                 </button>
@@ -103,7 +107,7 @@ export function Contact() {
 
             <p className="mt-6 text-micro text-muted">
               {contact.direct}{' '}
-              <a href={`mailto:${brand.email}`} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:text-brand">
+              <a href={`mailto:${brand.email}`} className="font-semibold text-ink transition-opacity hover:opacity-70">
                 {brand.email}
               </a>
             </p>
@@ -120,7 +124,7 @@ export function Contact() {
             here again, drop the glow and frame it instead — two glows stack
             badly.
           */}
-          <div className="relative w-full self-end" style={{ height: 'clamp(22rem, 32vw, 27rem)' }}>
+          <div className="relative w-full self-end" style={{ height: 'clamp(18rem, 32vw, 27rem)' }}>
             <span
               aria-hidden
               className="absolute inset-x-[10%] bottom-0 top-[18%] rounded-t-full bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.4)_0%,rgba(210,191,252,0.2)_50%,rgba(210,191,252,0)_75%)]"
