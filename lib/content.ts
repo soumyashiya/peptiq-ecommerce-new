@@ -71,7 +71,7 @@ export const partnerModal = {
   tags: ['Genuine Alluvi batches', 'Janoshik verified'],
   shopCta: { label: 'Shop the range', href: '/shop' },
   verifyCta: { label: 'Verify a batch', href: '#process' },
-  image: '/new%20images/modal.png',
+  image: '/new-images/modal.png',
   imageAlt: 'A model in lavender holding an Alluvi Healthcare NAD+ 1,000 mg pen kit',
   imagePosition: '50% 25%',
 };
@@ -243,7 +243,7 @@ export const peptiqStandard = {
       title: 'Assayed before listed',
       body: 'Every batch goes to Janoshik Analytical for independent purity and concentration checks before it is offered for sale.',
       // Tesamorelin on the bench and in the carton, hence the slug.
-      image: '/new%20images/assayed.png',
+      image: '/new-images/assayed.png',
       alt: 'A researcher in safety glasses inspecting a pre-filled research pen at the laboratory bench',
       position: '55% 50%',
       productSlug: 'tesamorelin-20mg',
@@ -254,7 +254,7 @@ export const peptiqStandard = {
       title: 'Sealed, fixed volume',
       body: 'Supplied in pre-filled research pens — nothing to reconstitute, measure or transfer at the bench.',
       // Retatrutide 40mg: the carton reads "4 doses of 10 mg".
-      image: '/new%20images/sealed.png',
+      image: '/new-images/sealed.png',
       alt: 'A sealed Retatrutide carton beside its pre-filled pen and a lavender drawstring pouch',
       position: '50% 50%',
       productSlug: 'retatrutide-40mg',
@@ -269,7 +269,7 @@ export const peptiqStandard = {
        * `78%` holds the lifted pen and the glove in the top-right corner, which
        * a centred window clips, while leaving BPC-157 legible at the left edge.
        */
-      image: '/new%20images/dispatch.png',
+      image: '/new-images/dispatch.png',
       alt: 'A gloved hand lifting a pre-filled research pen from a foam-lined case of the range, beside lab vials',
       position: '78% 50%',
       productSlug: 'bpc-157-tb-500-40mg',
@@ -299,7 +299,7 @@ export const aboutPage = {
    * carton sits near the bottom edge and falls outside the crop.
    */
   photo: {
-    image: '/new%20images/assayed.png',
+    image: '/new-images/assayed.png',
     alt: 'A researcher in safety glasses inspecting a pre-filled research pen at the laboratory bench',
     position: '50% 22%',
   },
@@ -319,7 +319,7 @@ export const aboutPage = {
    * enough to hold the pen along the bottom, which a centred window clips.
    */
   closingPhoto: {
-    image: '/new%20images/sealed.png',
+    image: '/new-images/sealed.png',
     alt: 'A sealed Retatrutide carton beside its pre-filled pen and a lavender drawstring pouch',
     position: '50% 65%',
   },
@@ -338,13 +338,12 @@ export const faq = {
   /*
    * A CJC-1295 carton and pen on a lavender plate over lavender satin. 1374×1145,
    * with its own page-lavender border, so Faq.tsx sets it straight on the page and
-   * it blends in. Shown at its own ratio, so nothing is cropped. Folder name
-   * contains a space, hence `%20`.
+   * it blends in. Shown at its own ratio, so nothing is cropped.
    *
    * ⚠️ The carton and pen carry **ALLUVI Healthcare** branding and "For
    * subcutaneous injection only", as elsewhere on the site.
    */
-  image: '/new%20images/faq-new.png',
+  image: '/new-images/faq-new.png',
   imageAlt: 'A CJC-1295 research carton and pre-filled pen on a lavender plate',
   imagePosition: '50% 50%',
   topicsLabel: 'Question topics',
@@ -548,8 +547,8 @@ export const products: {
       badge: 'New',
       blurb: '2.4 mL pre-filled research pen',
       desc: '40mg Retatrutide, pre-filled research pen. 56-day room-temp stability.',
-      image: '/new%20images/products/Retatrutide%20carton%20and%20turquoise%20pen-4.png',
-      gallery: ['/new%20images/products/Retatrutide%20carton%20and%20turquoise%20pen-4.png', '/new%20images/new%20arrival/Retatrutide%20carton%20and%20pen%20with%20aqua%20splash-1.png'],
+      image: '/new-images/products/retatrutide-carton-and-turquoise-pen-4.png',
+      gallery: ['/new-images/products/retatrutide-carton-and-turquoise-pen-4.png', '/new-images/new-arrival/retatrutide-carton-and-pen-with-aqua-splash-1.png'],
       longDesc:
         'A 40mg Retatrutide formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Supplied in sealed format to support compound stability analysis, formulation studies, and device-mechanism evaluation.',
       specs: [
@@ -594,8 +593,8 @@ export const products: {
       strength: '20mg',
       blurb: '2.4 mL pre-filled research pen',
       desc: '20mg Retatrutide, pre-filled research pen.',
-      image: '/new%20images/products/Retatrutide%2020mg%20carton%20with%20turquoise%20pen-5.png',
-      gallery: ['/new%20images/products/Retatrutide%2020mg%20carton%20with%20turquoise%20pen-5.png', '/new%20images/new%20arrival/Alluvi%20Retatrutide%2020mg%20pen%20with%20turquoise%20splash-6.png'],
+      image: '/new-images/products/retatrutide-20mg-carton-with-turquoise-pen-5.png',
+      gallery: ['/new-images/products/retatrutide-20mg-carton-with-turquoise-pen-5.png', '/new-images/new-arrival/alluvi-retatrutide-20mg-pen-with-turquoise-splash-6.png'],
       longDesc:
         'A 20mg Retatrutide formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Supplied in sealed format to support compound stability analysis, formulation studies, and device-mechanism evaluation.',
       specs: [
@@ -642,8 +641,8 @@ export const products: {
       strength: '40mg',
       blurb: '3 mL pre-filled research pen',
       desc: '40mg Tirzepatide, pre-filled research pen. Sealed for formulation studies.',
-      image: '/new%20images/products/Tirzepatide%20Carton%20and%20Pen%20in%20Warm%20Light-6.png',
-      gallery: ['/new%20images/products/Tirzepatide%20Carton%20and%20Pen%20in%20Warm%20Light-6.png', '/new%20images/new%20arrival/Alluvi%20Tirzepatide%20Pen%20with%20Amber%20Splash-9.png'],
+      image: '/new-images/products/tirzepatide-carton-and-pen-in-warm-light-6.png',
+      gallery: ['/new-images/products/tirzepatide-carton-and-pen-in-warm-light-6.png', '/new-images/new-arrival/alluvi-tirzepatide-pen-with-amber-splash-9.png'],
       longDesc:
         'A 40mg Tirzepatide formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Supplied in sealed format to support compound stability analysis, formulation studies, and device-mechanism evaluation.',
       specs: [
@@ -689,8 +688,8 @@ export const products: {
       strength: '40mg (20 / 20)',
       blurb: '20mg BPC-157 + 20mg TB-500',
       desc: '20mg BPC-157 + 20mg TB-500, pre-filled research pen.',
-      image: '/new%20images/products/BPC-157%20%26%20TB-500%20on%20Graphite%20Slate-1.png',
-      gallery: ['/new%20images/products/BPC-157%20%26%20TB-500%20on%20Graphite%20Slate-1.png', '/new%20images/new%20arrival/Alluvi%20BPC-157%20%26%20TB-500%20Green%20Splash-3.png'],
+      image: '/new-images/products/bpc-157-tb-500-on-graphite-slate-1.png',
+      gallery: ['/new-images/products/bpc-157-tb-500-on-graphite-slate-1.png', '/new-images/new-arrival/alluvi-bpc-157-tb-500-green-splash-3.png'],
       longDesc:
         'A 40mg BPC-157 & TB-500 formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Supplied in sealed format to support compound stability analysis, formulation studies, and device-mechanism evaluation.',
       specs: [
@@ -734,8 +733,8 @@ export const products: {
       badge: 'New',
       blurb: '2 × pre-filled research pens',
       desc: '50mg GHK-Cu + 10mg BPC-157 + 10mg TB-500, pre-filled research pens.',
-      image: '/new%20images/products/GLOW%20GHK-CU%20Carton%20with%20Blue%20Pen-3.png',
-      gallery: ['/new%20images/products/GLOW%20GHK-CU%20Carton%20with%20Blue%20Pen-3.png', '/new%20images/new%20arrival/Alluvi%20Glow%20GHK-CU%20and%20Rose%20Splash-5.png'],
+      image: '/new-images/products/glow-ghk-cu-carton-with-blue-pen-3.png',
+      gallery: ['/new-images/products/glow-ghk-cu-carton-with-blue-pen-3.png', '/new-images/new-arrival/alluvi-glow-ghk-cu-and-rose-splash-5.png'],
       longDesc:
         'A 70mg Glow formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Supplied in sealed format to support compound stability analysis, formulation studies, and device-mechanism evaluation.',
       specs: [
@@ -782,8 +781,8 @@ export const products: {
       badge: 'Limited',
       blurb: '1,000mg for laboratory research',
       desc: '1,000mg NAD+, ISO 9001:2015 with full batch documentation.',
-      image: '/new%20images/products/NAD%2B%20Carton%20and%20Yellow%20Pen-2.png',
-      gallery: ['/new%20images/products/NAD%2B%20Carton%20and%20Yellow%20Pen-2.png', '/new%20images/new%20arrival/Alluvi%20NAD%2B%20carton%20with%20golden%20splash-8.png'],
+      image: '/new-images/products/nad-carton-and-yellow-pen-2.png',
+      gallery: ['/new-images/products/nad-carton-and-yellow-pen-2.png', '/new-images/new-arrival/alluvi-nad-carton-with-golden-splash-8.png'],
       longDesc:
         'NAD+ (Nicotinamide Adenine Dinucleotide) research formulation for laboratory analysis and in vitro studies only. Provided exclusively for controlled laboratory R&D applications.',
       specs: [
@@ -813,8 +812,8 @@ export const products: {
       badge: 'New',
       blurb: '40mg pre-filled research pen',
       desc: '40mg MOTS-C, pre-filled research pen with full batch documentation.',
-      image: '/new%20images/products/MOTS-C%20Carton%20and%20Matching%20Pen-7.png',
-      gallery: ['/new%20images/products/MOTS-C%20Carton%20and%20Matching%20Pen-7.png', '/new%20images/new%20arrival/Alluvi%20MOTS-C%20carton%20and%20pen%2C%20amethyst%20splash-4.png'],
+      image: '/new-images/products/mots-c-carton-and-matching-pen-7.png',
+      gallery: ['/new-images/products/mots-c-carton-and-matching-pen-7.png', '/new-images/new-arrival/alluvi-mots-c-carton-and-pen-amethyst-splash-4.png'],
       longDesc:
         'A 40mg MOTS-C (mitochondrial-derived peptide) formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications such as cellular-metabolism and in vitro studies.',
       specs: [
@@ -844,8 +843,8 @@ export const products: {
       badge: 'New',
       blurb: '20mg pre-filled research pen',
       desc: '20mg Tesamorelin, pre-filled research pen with full batch documentation.',
-      image: '/new%20images/products/Tesamorelin%2020mg%20carton%20and%20red%20pen-8.png',
-      gallery: ['/new%20images/products/Tesamorelin%2020mg%20carton%20and%20red%20pen-8.png', '/new%20images/new%20arrival/Alluvi%20Tesamorelin%20Duo%2C%20Ruby%20Splash-7.png'],
+      image: '/new-images/products/tesamorelin-20mg-carton-and-red-pen-8.png',
+      gallery: ['/new-images/products/tesamorelin-20mg-carton-and-red-pen-8.png', '/new-images/new-arrival/alluvi-tesamorelin-duo-ruby-splash-7.png'],
       longDesc:
         'A 20mg Tesamorelin (growth-hormone-releasing hormone analogue) formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications such as receptor-binding and in vitro studies.',
       specs: [
@@ -898,9 +897,9 @@ export const assurances = {
   title: 'Why Researchers Choose',
   titleAccent: 'Peptiq.',
   subtitle: 'Trusted by scientists. Backed by quality. Designed for real research.',
-  // Transparent 1:1 cut-out; the folder name contains spaces, so it is URL-encoded.
-  // Background removed from "why us new22.png" (Magnific) so it floats on the band.
-  image: '/new%20images/why%20us%20new22-cutout.png',
+  // Transparent 1:1 cut-out; background removed from "why-us-new22.png"
+  // (Magnific) so it floats on the band.
+  image: '/new-images/why-us-new22-cutout.png',
   imageAlt: 'Laboratory scientist holding a research pen and its carton',
   cta: { label: 'Browse the range', href: '/shop' },
   note: 'Janoshik-verified per batch · documentation with every order',
@@ -1051,7 +1050,7 @@ export const spotlight = {
       badge: 'New arrival',
       title: 'MOTS-C',
       kicker: 'the mitochondrial peptide.',
-      image: '/new%20images/new%20arrival/Alluvi%20MOTS-C%20carton%20and%20pen%2C%20amethyst%20splash-4.png',
+      image: '/new-images/new-arrival/alluvi-mots-c-carton-and-pen-amethyst-splash-4.png',
       chips: ['40mg', '4 × 10mg pen', 'Janoshik tested'],
       cta: 'Shop MOTS-C',
     },
@@ -1060,7 +1059,7 @@ export const spotlight = {
       badge: 'New arrival',
       title: 'Tesamorelin',
       kicker: 'the GHRH analogue.',
-      image: '/new%20images/new%20arrival/Alluvi%20Tesamorelin%20Duo%2C%20Ruby%20Splash-7.png',
+      image: '/new-images/new-arrival/alluvi-tesamorelin-duo-ruby-splash-7.png',
       chips: ['20mg', '10 × 2mg pen', 'Janoshik tested'],
       cta: 'Shop Tesamorelin',
     },
@@ -1122,8 +1121,7 @@ export const supply = {
   bannerTitle: 'Subscribe & save on your Peptiq supply',
   tagline: 'Because consistent research starts with a consistent supply.',
   // Still life with ALLUVI-branded cartons and pens, product on the right.
-  // Product sits on the right of the frame; the folder name contains a space.
-  image: '/new%20images/sub.png',
+  image: '/new-images/sub.png',
   body: 'Your bench supply, delivered with each verified batch. Choose any line, receive it monthly for three deliveries, and save 15% on every one — with complimentary cold-chain shipping on everything else in your order.',
   primaryCta: { label: 'How it works', href: '#supply' },
   secondaryCta: { label: 'Choose a line', href: '/shop' },
@@ -1337,8 +1335,8 @@ export const philosophy = {
     'We believe research supply should support the work, not complicate it — pairing rigorous third-party testing with a clean, traceable format.',
   ],
   cta: { label: 'More about Peptiq', href: '/about' },
-  // Transparent cut-out; the folder name contains a space, so it is URL-encoded.
-  image: '/new%20images/tessa-without%20bg.png',
+  // Transparent cut-out.
+  image: '/new-images/tessa-without-bg.png',
   imageAlt: 'Tesamorelin 20mg carton and research pen',
 };
 
@@ -1430,37 +1428,37 @@ export const reviewReel = {
   pill: 'Peptiq · 2,400+ verified reviews',
   title: 'Real labs. Real Peptiq batches.',
   subtitle: 'What our research customers say about the paperwork.',
-  // Clips live in public/new images/videos/ — the folder name contains a space,
-  // so every path is URL-encoded. Each poster is the clip's own frame at 1s
-  // (public/images/reviews/), so the still matches the video that replaces it.
+  // Clips live in public/new-images/videos/. Each poster is the clip's own
+  // frame at 1s (public/images/reviews/), so the still matches the video that
+  // replaces it.
   items: [
     {
       name: 'Daniel K.',
       meta: 'Verified buyer',
       poster: '/images/reviews/park-shirt-dress.jpg',
       start: 0,
-      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_park-shirt-dress-video.mp4',
+      video: '/new-images/videos/custom-boss-five-white-and-lavender-2026-11-28-park-shirt-dress-video.mp4',
     },
     {
       name: 'Sophie R.',
       meta: 'Repeat customer',
       poster: '/images/reviews/gym-tee-colour-block.jpg',
       start: 4,
-      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_gym-tee-colour-block-video.mp4',
+      video: '/new-images/videos/custom-boss-five-white-and-lavender-2026-11-28-gym-tee-colour-block-video.mp4',
     },
     {
       name: 'Marcus T.',
       meta: 'Verified buyer',
       poster: '/images/reviews/kitchen-knit-polo.jpg',
       start: 8,
-      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_kitchen-knit-polo-video.mp4',
+      video: '/new-images/videos/custom-boss-five-white-and-lavender-2026-11-28-kitchen-knit-polo-video.mp4',
     },
     {
       name: 'Priya N.',
       meta: 'Research customer',
       poster: '/images/reviews/brasserie-satin-skirt.jpg',
       start: 12,
-      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_brasserie-satin-skirt-video.mp4',
+      video: '/new-images/videos/custom-boss-five-white-and-lavender-2026-11-28-brasserie-satin-skirt-video.mp4',
     },
     {
       // TODO: placeholder name — replace with the real reviewer's.
@@ -1468,7 +1466,7 @@ export const reviewReel = {
       meta: 'Verified buyer',
       poster: '/images/reviews/videoshoot-waistcoat-set.jpg',
       start: 16,
-      video: '/new%20images/videos/custom_boss-five-white-and-lavender-2026-11-28_videoshoot-waistcoat-set-video.mp4',
+      video: '/new-images/videos/custom-boss-five-white-and-lavender-2026-11-28-videoshoot-waistcoat-set-video.mp4',
     },
   ] as { name: string; meta: string; poster: string; video?: string; start?: number }[],
 };
@@ -1500,13 +1498,12 @@ export const contact = {
    * Client-supplied, 1254×1254: a researcher with a tablet behind a Tirzepatide
    * carton and pen on lavender plinths. This is the background-removed cut-out —
    * `contact.png` next to it is the same shot with its lavender set still in, and
-   * would need framing rather than the glow Contact.tsx puts behind this one. The
-   * folder name contains a space, hence `%20`.
+   * would need framing rather than the glow Contact.tsx puts behind this one.
    *
    * ⚠️ The carton and pen carry **ALLUVI Healthcare** branding and read "For
    * subcutaneous injection only", as elsewhere on the site.
    */
-  image: '/new%20images/contact-new.png',
+  image: '/new-images/contact-new.png',
   imageAlt: 'A researcher holding a tablet behind a research carton and pre-filled pen',
 };
 

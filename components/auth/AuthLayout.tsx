@@ -17,7 +17,7 @@ import { compliance } from '@/lib/content';
  */
 
 const PRODUCT =
-  '/new%20images/new%20arrival/Alluvi%20MOTS-C%20carton%20and%20pen%2C%20amethyst%20splash-4.png';
+  '/new-images/new-arrival/alluvi-mots-c-carton-and-pen-amethyst-splash-4.png';
 
 const POINTS = ['Janoshik tested', 'Batch documents', 'Cold-chain shipped'];
 
